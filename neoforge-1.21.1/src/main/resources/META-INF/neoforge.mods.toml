@@ -7,7 +7,7 @@ modId="safepaths"
 version = "${mod_version}"
 displayName = "${mod_name}"
 logoFile="icon.png"
-authors="ahm3tak1f616"
+authors="Loid616"
 description="${mod_description}"
 
 [[dependencies.safepaths]]

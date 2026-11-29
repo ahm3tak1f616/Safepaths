@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayTest="IGNORE_SERVER_VERSION"
 logoFile="icon.png"
-authors="ahm3tak1f616"
+authors="Loid616"
 description="${mod_description}"
 
 [[dependencies.safepaths]]
