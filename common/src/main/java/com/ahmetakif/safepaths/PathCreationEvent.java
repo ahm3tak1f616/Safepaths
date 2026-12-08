@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 public class PathCreationEvent {
@@ -33,6 +34,7 @@ public class PathCreationEvent {
     public static final TagKey<EntityType<?>> PATH_BLOCKED = TagKey.create(Registries.ENTITY_TYPE, PathPlatform.id("safepaths", "path_blocked"));
     public static final TagKey<EntityType<?>> NO_SPEED_BOOST = TagKey.create(Registries.ENTITY_TYPE, PathPlatform.id("safepaths", "no_speed_boost"));
 
+    private static final boolean MINECOLONIES_LOADED = PathPlatform.isModLoaded("minecolonies");
     private static final Map<Entity, BlockPos> LAST_POSITIONS = new WeakHashMap<>();
 
     private record RevertEntry(BlockPos pos, BlockState state) {}
@@ -134,12 +136,12 @@ public class PathCreationEvent {
     }
 
     static boolean canTrample(ServerLevel level, BlockPos pos, LivingEntity actor) {
-        return !PathPlatform.isModLoaded("minecolonies") || MineColoniesProtection.canTrample(level, pos, actor);
+        return !MINECOLONIES_LOADED || MineColoniesProtection.canTrample(level, pos, actor);
     }
 
     private static void recordCreator(ServerLevel level, BlockPos pos, LivingEntity actor, PathMemorySavedData.PathData data) {
         data.creatorId = actor instanceof Player ? actor.getUUID() : null;
-        data.colonyId = PathPlatform.isModLoaded("minecolonies") ? MineColoniesProtection.colonyId(level, pos) : 0;
+        data.colonyId = MINECOLONIES_LOADED ? MineColoniesProtection.colonyId(level, pos) : 0;
     }
 
     private static void handleTrample(ServerLevel level, PathMemorySavedData memory, BlockPos posBelow, BlockState stateBelow, long currentTick, LivingEntity actor) {
@@ -175,26 +177,25 @@ public class PathCreationEvent {
         PathMemorySavedData memory = PathMemorySavedData.get(serverLevel);
         int constructionTime = PathConfig.CONSTRUCTION_TIME.get();
         int decayTime = PathConfig.DECAY_TIME.get();
+        boolean decayEnabled = PathConfig.ENABLE_PATH_DECAY.get();
+        Set<Block> speedOnly = PathRuleCache.speedOnlyBlocks();
 
         memory.removeTrampleIf(entry -> currentTick - entry.getValue().firstTime > constructionTime);
 
         List<RevertEntry> toRevert = new ArrayList<>();
-        memory.removeLoadedPathsIf(serverLevel, entry -> {
-            BlockPos pos = entry.getKey();
-            PathMemorySavedData.PathData data = entry.getValue();
-
-            if (!serverLevel.isLoaded(pos)) {
+        memory.removeLoadedPathsIf(serverLevel, (pos, data, chunk) -> {
+            if (serverLevel.isOutsideBuildHeight(pos)) {
                 return false;
             }
 
-            BlockState currentState = serverLevel.getBlockState(pos);
+            BlockState currentState = chunk.getBlockState(pos);
             if (!currentState.is(data.targetPathBlock) || currentState.hasBlockEntity()
-                    || currentState.is(CANNOT_BECOME_PATH) || PathRuleCache.isSpeedOnly(currentState.getBlock())) {
+                    || currentState.is(CANNOT_BECOME_PATH) || speedOnly.contains(currentState.getBlock())) {
                 return true;
             }
 
-            if (PathConfig.ENABLE_PATH_DECAY.get() && currentTick - data.lastTime > decayTime) {
-                if (PathPlatform.isModLoaded("minecolonies") && !MineColoniesProtection.canDecay(serverLevel, pos, data)) {
+            if (decayEnabled && currentTick - data.lastTime > decayTime) {
+                if (MINECOLONIES_LOADED && !MineColoniesProtection.canDecay(serverLevel, pos, data)) {
                     return false;
                 }
                 BlockState restoreState = data.originalState;

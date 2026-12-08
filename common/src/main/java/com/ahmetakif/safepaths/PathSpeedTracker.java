@@ -18,9 +18,18 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 final class PathSpeedTracker {
-    private record RoadContact(long tick, double speed) {}
+    private static final class RoadContact {
+        long tick;
+        double speed;
+
+        RoadContact(long tick, double speed) {
+            this.tick = tick;
+            this.speed = speed;
+        }
+    }
 
     private static final Map<Entity, RoadContact> LAST_PATH_TICKS = new WeakHashMap<>();
+    private static final ThreadLocal<BlockPos.MutableBlockPos> SCAN_POS = ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
 
     private PathSpeedTracker() {}
 
@@ -54,14 +63,23 @@ final class PathSpeedTracker {
 
         double contactSpeed = PathRuleCache.isPathBlock(stateBelow)
                 ? PathRuleCache.knownRoadSpeedMultiplier(level, posBelow, stateBelow)
-                : speedOnOrNearPath(livingEntity, level);
+                : speedOnOrNearPath(livingEntity, level, posBelow);
+        RoadContact lastContact;
         if (!Double.isNaN(contactSpeed)) {
-            LAST_PATH_TICKS.put(livingEntity, new RoadContact(currentTick, contactSpeed));
+            lastContact = LAST_PATH_TICKS.get(livingEntity);
+            if (lastContact == null) {
+                lastContact = new RoadContact(currentTick, contactSpeed);
+                LAST_PATH_TICKS.put(livingEntity, lastContact);
+            } else {
+                lastContact.tick = currentTick;
+                lastContact.speed = contactSpeed;
+            }
+        } else {
+            lastContact = LAST_PATH_TICKS.get(livingEntity);
         }
 
-        RoadContact lastContact = LAST_PATH_TICKS.get(livingEntity);
-        double multiplier = lastContact == null ? 0.0 : lastContact.speed();
-        boolean shouldBoost = lastContact != null && currentTick - lastContact.tick() <= 15
+        double multiplier = lastContact == null ? 0.0 : lastContact.speed;
+        boolean shouldBoost = lastContact != null && currentTick - lastContact.tick <= 15
                 && Double.isFinite(multiplier) && multiplier > 0.0;
 
         AttributeModifier existing = PathPlatform.speedModifier(attribute);
@@ -77,7 +95,7 @@ final class PathSpeedTracker {
         }
     }
 
-    private static double speedOnOrNearPath(LivingEntity entity, ServerLevel level) {
+    private static double speedOnOrNearPath(LivingEntity entity, ServerLevel level, BlockPos checkedPos) {
         AABB box = entity.getBoundingBox();
         int minX = Mth.floor(box.minX);
         int maxX = Mth.floor(box.maxX);
@@ -86,11 +104,18 @@ final class PathSpeedTracker {
         int minY = Mth.floor(box.minY - 1.0);
         int maxY = Mth.floor(box.minY - 0.05);
 
+        int checkedX = checkedPos.getX();
+        int checkedY = checkedPos.getY();
+        int checkedZ = checkedPos.getZ();
+
         double speed = Double.NaN;
-        BlockPos.MutableBlockPos mpos = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos mpos = SCAN_POS.get();
         for (int y = maxY; y >= minY; y--) {
             for (int x = minX; x <= maxX; x++) {
                 for (int z = minZ; z <= maxZ; z++) {
+                    if (x == checkedX && y == checkedY && z == checkedZ) {
+                        continue;
+                    }
                     mpos.set(x, y, z);
                     if (!level.isLoaded(mpos)) {
                         continue;

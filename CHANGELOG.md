@@ -13,6 +13,7 @@
 - Replaced block- and entity-name substring fallbacks with tag, conversion-rule, and `FarmBlock` checks so untagged blocks cannot match by name alone while blocks in `#safepaths:can_become_path` still fall back to dirt paths.
 - Logged malformed, unsafe, and duplicate conversion rules on configuration load while keeping missing optional-mod entries quiet at default log levels.
 - Cached road-block lookups with automatic refresh on datapack reloads, precomputed block-picker search metadata, and omitted redundant legacy fields when saving new path records.
+- Reduced server-tick overhead and per-tick allocations across entity road checks and loaded-chunk decay maintenance (in NeoForge 1.21.1 JFR benchmark: -42.6% off-road entity ticks, -24.5% on-road entity ticks, -28.9% overall).
 
 ### Fixed
 

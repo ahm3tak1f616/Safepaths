@@ -97,73 +97,7 @@ final class CommonGameTests {
         add(tests, "creativemodetogglecontrolspathconstruction", h -> creativeModeToggleControlsPathConstruction(h, adapter));
         add(tests, "invalidrulesareskippedwithoutbreakingvalidrules", CommonGameTests::invalidRulesAreSkippedWithoutBreakingValidRules);
         add(tests, "tagcacheinvalidationrefreshespathchecks", CommonGameTests::tagCacheInvalidationRefreshesPathChecks);
-        if (Boolean.getBoolean("safepaths.benchmark")) {
-            add(tests, "benchmarkhotpaths", CommonGameTests::benchmarkHotPaths);
-        }
         return tests;
-    }
-
-    private static void benchmarkHotPaths(GameTestHelper helper) {
-        helper.succeedWhen(() -> {
-            ServerLevel level = helper.getLevel();
-            helper.assertTrue(level.getGameTime() % 20 == 0, "Wait for maintenance tick");
-            BlockPos base = helper.absolutePos(FLOOR);
-            helper.setBlock(FLOOR, Blocks.GRASS_BLOCK);
-            helper.setBlock(FLOOR.east(), Blocks.DIRT_PATH);
-            helper.setBlock(FLOOR.west(), Blocks.GRAVEL);
-            PathMemorySavedData memory = PathMemorySavedData.get(level);
-            List<BlockPos> inserted = new ArrayList<>(2000);
-            try {
-                List<Zombie> nonPathMobs = new ArrayList<>(160);
-                for (int i = 0; i < 160; i++) {
-                    Zombie z = new Zombie(EntityType.ZOMBIE, level);
-                    z.setPos(base.getX() + 0.5, base.getY() + 1.0, base.getZ() + 0.5);
-                    z.setOnGround(true);
-                    z.mainSupportingBlockPos = Optional.of(base);
-                    nonPathMobs.add(z);
-                }
-                List<Zombie> roadMobs = new ArrayList<>(40);
-                BlockPos dirtPathPos = base.east();
-                BlockPos gravelPos = base.west();
-                memory.putPath(dirtPathPos, new PathMemorySavedData.PathData(Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT_PATH, level.getGameTime()));
-                inserted.add(dirtPathPos);
-                for (int i = 0; i < 40; i++) {
-                    BlockPos p = (i % 2 == 0) ? dirtPathPos : gravelPos;
-                    Zombie z = new Zombie(EntityType.ZOMBIE, level);
-                    z.setPos(p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5);
-                    z.setOnGround(true);
-                    z.mainSupportingBlockPos = Optional.of(p);
-                    roadMobs.add(z);
-                }
-                for (int i = 0; i < 2000; i++) {
-                    BlockPos p = base.offset(i % 16, 5 + (i / 256), (i / 16) % 16);
-                    memory.putPath(p, new PathMemorySavedData.PathData(Blocks.DIRT.defaultBlockState(), Blocks.AIR, level.getGameTime()));
-                    inserted.add(p);
-                }
-                for (int w = 0; w < 100; w++) {
-                    for (Zombie z : nonPathMobs) PathCreationEvent.tickEntity(z);
-                    for (Zombie z : roadMobs) PathCreationEvent.tickEntity(z);
-                }
-                long t0 = System.nanoTime();
-                for (int r = 0; r < 1000; r++) {
-                    for (Zombie z : nonPathMobs) PathCreationEvent.tickEntity(z);
-                }
-                long t1 = System.nanoTime();
-                for (int r = 0; r < 1000; r++) {
-                    for (Zombie z : roadMobs) PathCreationEvent.tickEntity(z);
-                }
-                long t2 = System.nanoTime();
-                for (int r = 0; r < 200; r++) {
-                    PathCreationEvent.tickLevel(level);
-                }
-                long t3 = System.nanoTime();
-                System.out.printf(java.util.Locale.ROOT,
-                        "SAFEPATHS_BENCH nonPathMs=%.2f roadMs=%.2f levelMs=%.2f totalMs=%.2f%n",
-                        (t1 - t0) / 1e6, (t2 - t1) / 1e6, (t3 - t2) / 1e6, (t3 - t0) / 1e6);
-            } finally {
-                for (BlockPos p : inserted) memory.clearAt(p);
-            }
-        });
     }
 
     private static void add(List<TestFunction> tests, String name, Consumer<GameTestHelper> fn) {

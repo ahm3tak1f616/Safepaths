@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -197,24 +198,35 @@ public class PathMemorySavedData extends PathSavedDataBridge {
         }
     }
 
+    @FunctionalInterface
+    interface LoadedPathFilter {
+        boolean test(BlockPos pos, PathData data, LevelChunk chunk);
+    }
+
     public void removeLoadedPathsIf(ServerLevel level, Predicate<Map.Entry<BlockPos, PathData>> filter) {
+        removeLoadedPathsIf(level, (pos, data, chunk) -> filter.test(Map.entry(pos, data)));
+    }
+
+    void removeLoadedPathsIf(ServerLevel level, LoadedPathFilter filter) {
         boolean changed = false;
         Iterator<Map.Entry<Long, Set<BlockPos>>> chunks = pathsByChunk.entrySet().iterator();
         while (chunks.hasNext()) {
-            Map.Entry<Long, Set<BlockPos>> chunk = chunks.next();
-            if (!level.getChunkSource().hasChunk(ChunkPos.getX(chunk.getKey()), ChunkPos.getZ(chunk.getKey()))) {
+            Map.Entry<Long, Set<BlockPos>> chunkEntry = chunks.next();
+            LevelChunk loadedChunk = level.getChunkSource().getChunkNow(
+                    ChunkPos.getX(chunkEntry.getKey()), ChunkPos.getZ(chunkEntry.getKey()));
+            if (loadedChunk == null) {
                 continue;
             }
-            Iterator<BlockPos> positions = chunk.getValue().iterator();
+            Iterator<BlockPos> positions = chunkEntry.getValue().iterator();
             while (positions.hasNext()) {
                 BlockPos pos = positions.next();
-                if (filter.test(Map.entry(pos, pathMemory.get(pos)))) {
+                if (filter.test(pos, pathMemory.get(pos), loadedChunk)) {
                     positions.remove();
                     pathMemory.remove(pos);
                     changed = true;
                 }
             }
-            if (chunk.getValue().isEmpty()) {
+            if (chunkEntry.getValue().isEmpty()) {
                 chunks.remove();
             }
         }

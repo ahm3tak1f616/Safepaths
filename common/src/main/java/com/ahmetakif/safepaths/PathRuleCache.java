@@ -132,6 +132,10 @@ final class PathRuleCache {
         return result;
     }
 
+    static Set<Block> speedOnlyBlocks() {
+        return current().speedOnlyBlocks;
+    }
+
     static boolean isSpeedOnly(Block block) {
         return current().speedOnlyBlocks.contains(block);
     }
@@ -168,11 +172,16 @@ final class PathRuleCache {
         Snapshot s = current();
         Block block = state.getBlock();
         PathConversionRule rule = s.roadRules.get(block);
-        PathMemorySavedData.PathData path = PathMemorySavedData.get(level).getPath(pos);
-        if (path != null && path.originalState != null && state.is(path.targetPathBlock) && !s.speedOnlyBlocks.contains(block)) {
-            PathConversionRule sourceRule = s.conversionRules.get(path.originalState.getBlock());
-            if (sourceRule != null && BuiltInRegistries.BLOCK.get(sourceRule.target()) == block) {
-                rule = sourceRule;
+        if (!s.speedOnlyBlocks.contains(block) && s.targetBlocks.contains(block)) {
+            PathMemorySavedData.PathData path = PathMemorySavedData.get(level).getPath(pos);
+            if (path != null && path.originalState != null && state.is(path.targetPathBlock)) {
+                Block originalBlock = path.originalState.getBlock();
+                if (s.conversions.get(originalBlock) == block) {
+                    PathConversionRule sourceRule = s.conversionRules.get(originalBlock);
+                    if (sourceRule != null) {
+                        rule = sourceRule;
+                    }
+                }
             }
         }
         return rule != null && rule.speed() != null ? rule.speed() : PathConfig.SPEED_MULTIPLIER.get();
