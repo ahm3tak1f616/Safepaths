@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.5.1 — 2026-12-08
+
+### Added
+
+- An option (`creativePlayersCreatePaths`) to control whether players in Creative mode add new construction passes, with translations in all nine supported languages and status reporting in `/safepaths inspect`.
+- The `#safepaths:no_speed_boost` entity-type tag to exclude selected entities from road speed bonuses.
+- A default conversion for red sand, optional modded path entries in `#safepaths:is_path`, and MineColonies raider entries in `#safepaths:path_blocked`.
+
+### Changed
+
+- Replaced block- and entity-name substring fallbacks with tag, conversion-rule, and `FarmBlock` checks so untagged blocks cannot match by name alone while blocks in `#safepaths:can_become_path` still fall back to dirt paths.
+- Logged malformed, unsafe, and duplicate conversion rules on configuration load while keeping missing optional-mod entries quiet at default log levels.
+- Cached road-block lookups with automatic refresh on datapack reloads, precomputed block-picker search metadata, and omitted redundant legacy fields when saving new path records.
+
+### Fixed
+
+- NeoForge's server-list compatibility check (`displayTest`) so unmodded clients are not marked incompatible with servers running Safepaths.
+- Generated-resource cache exclusion in the NeoForge build and dynamic plugin and manifest-timestamp variance in the Forge build.
+
+### Upgrade notes
+
+Existing configuration files and saved path records remain compatible. Creative mode path creation stays enabled by default, and `#safepaths:no_speed_boost` starts empty. Back up your world before updating.
+
 ## 2.5.0 — 2026-11-11
 
 ### Added

@@ -1,25 +1,31 @@
 package com.ahmetakif.safepaths;
 
-import net.minecraft.core.BlockPos;
-import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.level.PistonEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = "safepaths")
 public final class PathEvents {
+    private PathEvents() {}
+
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         PathCommands.register(event.getDispatcher());
+    }
+
+    @SubscribeEvent
+    public static void onTagsUpdated(TagsUpdatedEvent event) {
+        PathCreationEvent.invalidateCache();
     }
 
     @SubscribeEvent
@@ -56,33 +62,15 @@ public final class PathEvents {
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
-            PathMemorySavedData memory = PathMemorySavedData.get(serverLevel);
-            for (BlockPos pos : event.getAffectedBlocks()) {
-                memory.clearAt(pos);
-            }
+            PathCreationEvent.clearPositions(serverLevel, event.getAffectedBlocks());
         }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPiston(PistonEvent.Pre event) {
-        LevelAccessor level = event.getLevel();
-        if (level instanceof ServerLevel serverLevel) {
-            var resolver = event.getStructureHelper();
-            if (event.isCanceled() || resolver == null || !resolver.resolve()) {
-                return;
-            }
-            PathMemorySavedData memory = PathMemorySavedData.get(serverLevel);
-            BlockPos pos = event.getPos();
-            memory.clearAt(pos);
-            memory.clearAt(pos.relative(event.getDirection()));
-            var movement = event.getPistonMoveType().isExtend ? event.getDirection() : event.getDirection().getOpposite();
-            for (BlockPos moved : resolver.getToPush()) {
-                memory.clearAt(moved);
-                memory.clearAt(moved.relative(movement));
-            }
-            for (BlockPos destroyed : resolver.getToDestroy()) {
-                memory.clearAt(destroyed);
-            }
+        if (!event.isCanceled() && event.getLevel() instanceof ServerLevel serverLevel) {
+            PathCreationEvent.handlePiston(serverLevel, event.getPos(), event.getDirection(),
+                    event.getPistonMoveType().isExtend, event.getStructureHelper());
         }
     }
 

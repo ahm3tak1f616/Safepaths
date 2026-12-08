@@ -6,7 +6,7 @@ Both supported editions use **Mods → Safepaths → Config** to open the same S
 
 | Tab | Controls |
 | --- | --- |
-| Creation | Enable path creation, required passes, construction window, and whether sneaking prevents creation. |
+| Creation | Enable path creation, required passes, construction window, sneaking protection, and Creative mode path creation. |
 | Decay | Enable restoration and set the time without authorized traffic before decay. |
 | Speed | Enable all road speed bonuses and set the global bonus. |
 

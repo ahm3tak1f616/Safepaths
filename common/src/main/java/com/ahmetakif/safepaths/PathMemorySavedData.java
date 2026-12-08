@@ -131,11 +131,11 @@ public class PathMemorySavedData extends PathSavedDataBridge {
             if (entry.getValue().creatorId != null) {
                 compound.putUUID("creator", entry.getValue().creatorId);
             }
-            compound.putInt("colony", entry.getValue().colonyId);
+            if (entry.getValue().colonyId != 0) {
+                compound.putInt("colony", entry.getValue().colonyId);
+            }
 
             if (entry.getValue().originalState != null) {
-                ResourceLocation origKey = BuiltInRegistries.BLOCK.getKey(entry.getValue().originalState.getBlock());
-                compound.putString("original", origKey.toString());
                 compound.put("originalState", NbtUtils.writeBlockState(entry.getValue().originalState));
             }
 

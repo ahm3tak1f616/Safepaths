@@ -6,7 +6,7 @@ MineColonies is optional. Citizens, visitors, and mercenaries are included as pa
 
 On claimed ground, players need break and place permissions to create or refresh paths. Civilian path creators must belong to the colony that owns the ground. Decay checks the recorded creator's permissions or colony ownership. Revoked permissions or a change of ownership can pause restoration.
 
-Farmland, block entities, and blocks with a `minecolonies` ID are protected from trampling. Barbarians and entities in `#safepaths:path_blocked` do not create paths.
+Farmland, block entities, and blocks with a `minecolonies` ID are protected from trampling. Entities in `#safepaths:path_blocked` (including MineColonies raiders and camp raiders) do not create paths.
 
 ## Included biome conversions
 
@@ -27,6 +27,6 @@ Use companion mod versions for the same Minecraft version and loader. These defa
 
 Terrain mods that place supported vanilla ground, including Terralith and Geophilic, use those ground rules. Other blocks need a conversion or a pathable tag; a soil-like name alone does not make a block eligible.
 
-A modded shovel action is not automatically discovered. Safepaths reads Minecraft's shovel conversion table, then its fallback for eligible pathable blocks. Add an explicit rule when needed.
+A modded shovel action is not automatically discovered. Safepaths reads Minecraft's shovel conversion table, then converts remaining blocks in `#safepaths:can_become_path` to dirt paths. Add an explicit rule when needed.
 
 [Conversion editor](In-Game-Configuration-and-GUI) · [Datapack tags](Block-and-Entity-Tags)

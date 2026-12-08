@@ -2,7 +2,7 @@ package com.ahmetakif.safepaths;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public record PathConversionRule(ResourceLocation source, ResourceLocation target, Double speed) {
@@ -46,10 +46,11 @@ public record PathConversionRule(ResourceLocation source, ResourceLocation targe
     }
 
     public static boolean isProtectedSource(BlockState state) {
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        return state.hasBlockEntity() || state.is(Blocks.FARMLAND)
-                || state.is(PathCreationEvent.CANNOT_BECOME_PATH)
-                || id.getPath().contains("farmland") || id.getNamespace().equals("minecolonies");
+        if (state.hasBlockEntity() || state.getBlock() instanceof FarmBlock
+                || state.is(PathCreationEvent.CANNOT_BECOME_PATH)) {
+            return true;
+        }
+        return BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("minecolonies");
     }
 
     public String serialize() {

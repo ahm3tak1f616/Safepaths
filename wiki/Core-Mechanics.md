@@ -6,11 +6,11 @@ Players and entities in `#safepaths:path_creators` can form paths by walking ove
 
 By default, 20 passes must occur within 24,000 game ticks: one Minecraft day at normal tick speed. The window starts with the first counted step. Later steps do not extend it. If the window expires, the next counted step starts again at one.
 
-Set `enablePathCreation = false` to stop new construction passes. Existing roads still receive authorized traffic. With `sneakPreventsPathCreation = true`, sneaking players preserve new ground by adding no construction passes; they still refresh existing roads.
+Set `enablePathCreation = false` to stop new construction passes. Existing roads still receive authorized traffic. With `sneakPreventsPathCreation = true`, sneaking players preserve new ground by adding no construction passes; with `creativePlayersCreatePaths = false`, players in Creative mode likewise add no new construction passes. Both still refresh existing roads.
 
 ## Conversions
 
-When enough passes have been counted, Safepaths uses the configured conversion for that block. Without an explicit rule, eligible mud and moss become dirt paths; other eligible blocks use Minecraft's shovel conversion table, then the fallback for IDs containing `grass`, `dirt`, `soil`, `sand`, or `gravel`.
+When enough passes have been counted, Safepaths uses the configured conversion for that block. Without an explicit rule, eligible blocks use Minecraft's shovel conversion table, and remaining blocks in `#safepaths:can_become_path` (including mud, moss, and red sand) become dirt paths.
 
 A conversion from a block to itself makes it a permanent speed road. It does not change the block or create a decay record. An explicit conversion to a different block overrides a self-mapping rule; among explicit conversions, the first rule for a source wins.
 

@@ -4,8 +4,9 @@ license="${mod_license}"
 
 [[mods]]
 modId="safepaths"
-version = "${mod_version}"
-displayName = "${mod_name}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayTest="IGNORE_SERVER_VERSION"
 logoFile="icon.png"
 authors="Loid616"
 description="${mod_description}"

@@ -6,9 +6,10 @@ Use tags to choose eligible ground, protected blocks, recognized roads, and non-
 | --- | --- | --- |
 | `#safepaths:can_become_path` | Eligible ground. | Grass block, dirt, podzol, coarse dirt, rooted dirt, moss, mycelium, mud, sand, red sand, gravel. |
 | `#safepaths:cannot_become_path` | Prevent trampling and tracked decay. | Farmland. |
-| `#safepaths:is_path` | Recognized roads that grant the configured speed bonus. | Dirt path. |
+| `#safepaths:is_path` | Recognized roads that grant the configured speed bonus. | Dirt path, plus optional lush, sandy, peat, silt, and chalk dirt paths. |
 | `#safepaths:path_creators` | Non-player living entities that can create paths. | Optional MineColonies citizens, visitors, and mercenaries. |
-| `#safepaths:path_blocked` | Non-player entities that cannot create paths. | Optional MineColonies barbarian types. |
+| `#safepaths:path_blocked` | Non-player entities that cannot create paths. | Optional MineColonies raiders and camp raiders. |
+| `#safepaths:no_speed_boost` | Living entities excluded from road speed bonuses. | Empty. |
 
 Players are handled separately from the entity tags. Tagging a block as a road does not give it a decay timer; existing Safepaths records can be refreshed by authorized traffic. Safety checks, ground contact, and colony permissions still apply. Pathable tags do not override farmland, block-entity, or MineColonies-block protection.
 
@@ -47,6 +48,15 @@ To protect clay, add `data/safepaths/tags/block/cannot_become_path.json`:
 {
   "replace": false,
   "values": ["minecraft:clay"]
+}
+```
+
+To exclude zombies from road speed bonuses, add `data/safepaths/tags/entity_type/no_speed_boost.json`:
+
+```json
+{
+  "replace": false,
+  "values": ["minecraft:zombie"]
 }
 ```
 

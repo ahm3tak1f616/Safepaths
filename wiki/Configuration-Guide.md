@@ -4,7 +4,7 @@ Safepaths uses `config/safepaths-common.toml`. In singleplayer, use **Mods → S
 
 ## Version scope
 
-**This reference describes Safepaths 2.5.0.** Check the version installed in the Mods list or server log before copying settings. The separate creation/decay switches, sneaking option, and `@ speed` rule suffix require 2.5.0; older 2.0.x releases do not provide them. A newer wiki page does not mean an older installed jar has these features. Check the [release list](https://github.com/ahm3tak1f616/Safepaths/releases) for the files actually published.
+**This reference describes Safepaths 2.5.1.** Check the version installed in the Mods list or server log before copying settings. The separate creation/decay switches, sneaking option, and `@ speed` rule suffix require 2.5.0+, and `creativePlayersCreatePaths` requires 2.5.1+; older 2.0.x releases do not provide them. A newer wiki page does not mean an older installed jar has these features. Check the [release list](https://github.com/ahm3tak1f616/Safepaths/releases) for the files actually published.
 
 ## Settings
 
@@ -12,13 +12,14 @@ Safepaths uses `config/safepaths-common.toml`. In singleplayer, use **Mods → S
 | --- | --- | --- | --- |
 | `enablePathCreation` | `true` | true / false | Allow new footstep conversions. Existing roads still receive authorized traffic when disabled. |
 | `sneakPreventsPathCreation` | `false` | true / false | Sneaking players add no construction passes. Existing roads still receive traffic. |
+| `creativePlayersCreatePaths` | `true` | true / false | Allow Creative mode players to add construction passes. Existing roads still receive traffic. |
 | `requiredPasses` | `20` | 1–1,000 | Counted passes needed to form a path. |
 | `constructionTime` | `24000` | 1,000–72,000 ticks | Fixed window from the first counted pass. Later passes do not extend it. |
 | `enablePathDecay` | `true` | true / false | Restore unused tracked roads. Disabling retains records and elapsed time. |
 | `decayTime` | `72000` | 1,000–240,000 ticks | Time without authorized traffic before restoration. |
 | `enableSpeedBoost` | `true` | true / false | Master switch for global and per-rule road speed bonuses. |
 | `speedMultiplier` | `0.2` | 0.0–5.0 | Global bonus as a fraction; `0.2` means +20%. |
-| `customConversions` | 14 built-in entries shown below | List of strings | Conversions and permanent speed roads, with optional speed overrides. |
+| `customConversions` | 15 built-in entries shown below | List of strings | Conversions and permanent speed roads, with optional speed overrides. |
 
 At normal tick speed, 20 ticks is one second, 24,000 ticks is one Minecraft day, and 72,000 ticks is three days. Restoration is checked once per second. Re-enabling decay can restore expired roads on the next maintenance pass because disabling it does not pause elapsed time.
 
@@ -33,6 +34,7 @@ The following is the full default configuration for both editions, including all
 enablePathCreation = true
 enablePathDecay = true
 sneakPreventsPathCreation = false
+creativePlayersCreatePaths = true
 requiredPasses = 20
 constructionTime = 24000
 decayTime = 72000
@@ -42,6 +44,7 @@ customConversions = [
     "minecraft:grass_block -> minecraft:dirt_path",
     "minecraft:dirt -> minecraft:dirt_path",
     "minecraft:sand -> minecraft:dirt_path",
+    "minecraft:red_sand -> minecraft:dirt_path",
     "minecraft:gravel -> minecraft:gravel",
     "biomeswevegone:lush_grass_block -> biomeswevegone:lush_dirt_path",
     "biomeswevegone:lush_dirt -> biomeswevegone:lush_dirt_path",
@@ -111,6 +114,7 @@ Air, liquids, non-solid blocks, and blocks with block-entity data are invalid ta
 
 - Disabling creation stops new construction passes. It does not remove existing roads or their speed bonuses. Eligible grounded path creators with the required permissions can still refresh tracked roads.
 - Sneaking prevention applies to player construction passes. It does not disable road speed or prevent authorized refreshes of existing tracked roads.
+- Disabling Creative path creation skips construction passes from Creative mode players while still allowing them to refresh existing tracked roads.
 - Disabling decay retains valid road records and elapsed time. Normal cleanup can still remove stale records after blocks change or a material becomes a permanent speed road. Re-enabling decay, or shortening `decayTime`, can make already-expired roads eligible for restoration on the next maintenance pass.
 - Disabling speed removes bonuses without disabling creation or restoration.
 

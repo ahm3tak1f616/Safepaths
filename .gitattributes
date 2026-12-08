@@ -1,4 +1,4 @@
-# Generated resources and Unix wrappers use LF in every edition.
+* text=auto
 **/src/generated/**/*.json text eol=lf
 gradlew text eol=lf
 **/gradlew text eol=lf

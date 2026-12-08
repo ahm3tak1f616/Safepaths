@@ -1,6 +1,6 @@
 # Development
 
-Both editions compile the Java sources and resources in `common/`. Loader events, version-specific APIs, configuration, screens, and GameTests live in `forge-1.20.1/` and `neoforge-1.21.1/`.
+Both editions compile the Java sources and resources in `common/`, including shared configuration screens and GameTests. Loader events, version-specific API adapters, configuration specs, and thin screen/test entry points live in `forge-1.20.1/` and `neoforge-1.21.1/`.
 
 Install JDK 17 and JDK 21. Run the root wrapper with Java 21; it selects Java 17 and Gradle 8.7 for Forge, and Java 21 and Gradle 9.2.1 for NeoForge. The wrappers stay separate because the loader plugins use different Gradle versions.
 
@@ -40,7 +40,7 @@ The root `gradle.properties` holds mod identity, version, and the approved Engli
 
 ### Dependency source tools
 
-Both edition builds use the MixinMCP Gradle plugin 1.6.0. Install the matching MixinMCP IntelliJ plugin from JetBrains Marketplace and restart the IDE to expose its tools through the existing IntelliJ MCP server.
+Both edition builds apply the MixinMCP Gradle plugin 1.6.0 locally (skipped automatically when `CI` is set). Install the matching MixinMCP IntelliJ plugin from JetBrains Marketplace and restart the IDE to expose its tools through the existing IntelliJ MCP server.
 
 Run `genDependencySources --max-workers=1` with an edition's wrapper to prepare dependency sources manually. The task also runs during IntelliJ Gradle sync. Decompilation uses one thread per worker to limit memory use. Each edition records its classpath in `.gradle/mixinmcp/manifest.json`, with shared generated sources in the user's MixinMCP cache. Initial preparation can take several minutes, while subsequent runs reuse the cache.
 

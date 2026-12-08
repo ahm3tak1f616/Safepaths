@@ -9,6 +9,7 @@ public final class PathDefaults {
             "minecraft:grass_block -> minecraft:dirt_path",
             "minecraft:dirt -> minecraft:dirt_path",
             "minecraft:sand -> minecraft:dirt_path",
+            "minecraft:red_sand -> minecraft:dirt_path",
             "minecraft:gravel -> minecraft:gravel",
             "biomeswevegone:lush_grass_block -> biomeswevegone:lush_dirt_path",
             "biomeswevegone:lush_dirt -> biomeswevegone:lush_dirt_path",

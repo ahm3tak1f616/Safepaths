@@ -2,7 +2,7 @@
 
 ## Why is a block not becoming a path?
 
-Check that path creation is enabled, and stop sneaking if sneaking prevention is enabled. Move between blocks rather than standing or jumping in place. The passes must fit within the fixed `constructionTime` window that starts with the first counted step.
+Check that path creation is enabled, Creative creation is enabled if you are in Creative mode, and stop sneaking if sneaking prevention is enabled. Move between blocks rather than standing or jumping in place. The passes must fit within the fixed `constructionTime` window that starts with the first counted step.
 
 Check that the block has an active conversion or is in `#safepaths:can_become_path`. Farmland, block entities, MineColonies blocks, and `#safepaths:cannot_become_path` are protected. Claim permissions and target safety also apply. Non-player entities need `#safepaths:path_creators`; spectators and flying players do not add passes.
 

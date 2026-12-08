@@ -1,8 +1,27 @@
 {
   "replace": false,
   "values": [
+    { "id": "#minecolonies:raiders", "required": false },
     { "id": "minecolonies:barbarian", "required": false },
     { "id": "minecolonies:archerbarbarian", "required": false },
-    { "id": "minecolonies:chiefbarbarian", "required": false }
+    { "id": "minecolonies:chiefbarbarian", "required": false },
+    { "id": "minecolonies:campbarbarian", "required": false },
+    { "id": "minecolonies:camparcherbarbarian", "required": false },
+    { "id": "minecolonies:campchiefbarbarian", "required": false },
+    { "id": "minecolonies:campamazon", "required": false },
+    { "id": "minecolonies:campamazonspearman", "required": false },
+    { "id": "minecolonies:campamazonchief", "required": false },
+    { "id": "minecolonies:campmummy", "required": false },
+    { "id": "minecolonies:camparchermummy", "required": false },
+    { "id": "minecolonies:camppharao", "required": false },
+    { "id": "minecolonies:camppirate", "required": false },
+    { "id": "minecolonies:camparcherpirate", "required": false },
+    { "id": "minecolonies:campchiefpirate", "required": false },
+    { "id": "minecolonies:campshieldmaiden", "required": false },
+    { "id": "minecolonies:campnorsemenarcher", "required": false },
+    { "id": "minecolonies:campnorsemenchief", "required": false },
+    { "id": "minecolonies:campdrownedpirate", "required": false },
+    { "id": "minecolonies:campdrownedarcherpirate", "required": false },
+    { "id": "minecolonies:campdrownedchiefpirate", "required": false }
   ]
 }

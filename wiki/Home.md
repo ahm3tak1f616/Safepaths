@@ -1,15 +1,15 @@
-# Safepaths 2.5.0
+# Safepaths 2.5.1
 
 Let journeys shape the world: footsteps form paths, roads speed up travel, and unused trails return to nature. Customize your paths and pace, with optional MineColonies support for citizen-made paths that respect colony permissions.
 
 Supports **Minecraft 1.21.1 with NeoForge** and **Minecraft 1.20.1 with Forge**. Choose the download for your version and loader.
 
-**Version note:** these guides describe **2.5.0**. Its new switches, sneaking option, and per-rule speed suffix are not available in older 2.0.x jars. Check your installed version and the [published releases](https://github.com/ahm3tak1f616/Safepaths/releases) before using the examples.
+**Version note:** these guides describe **2.5.1**. Its switches, sneaking and Creative options, and per-rule speed suffix are not available in older 2.0.x jars. Check your installed version and the [published releases](https://github.com/ahm3tak1f616/Safepaths/releases) before using the examples.
 
-## New in 2.5.0
+## New in 2.5
 
-- Separate creation and decay switches, plus an optional sneaking safeguard.
-- Optional speed bonuses on conversions and permanent roads. Rules without a speed inherit the global setting.
+- Separate creation and decay switches, plus optional sneaking and Creative mode safeguards.
+- Optional speed bonuses on conversions and permanent roads, plus `#safepaths:no_speed_boost` entity exemptions. Rules without a speed inherit the global setting.
 - Compact settings tabs, source-to-road previews, a searchable block picker, and numeric speed fields with units beside them.
 - One save/cancel flow for settings and conversions, with defaults restored from the config specification.
 - An operator inspect command for progress, speed, decay, and protection diagnostics.

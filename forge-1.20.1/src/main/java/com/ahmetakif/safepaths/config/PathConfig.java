@@ -10,6 +10,7 @@ public class PathConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_PATH_CREATION;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_PATH_DECAY;
     public static final ForgeConfigSpec.ConfigValue<Boolean> SNEAK_PREVENTS_PATH_CREATION;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> CREATIVE_PLAYERS_CREATE_PATHS;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ENABLE_SPEED_BOOST;
     public static final ForgeConfigSpec.ConfigValue<Double> SPEED_MULTIPLIER;
     public static final ForgeConfigSpec.ConfigValue<Integer> DECAY_TIME;
@@ -36,6 +37,11 @@ public class PathConfig {
                 .comment("Sneaking players do not add construction passes. Existing roads still receive traffic.")
                 .translation("config.safepaths.sneakPreventsPathCreation")
                 .define("sneakPreventsPathCreation", false);
+
+        CREATIVE_PLAYERS_CREATE_PATHS = builder
+                .comment("Allow Creative mode players to add construction passes. Existing roads still receive traffic.")
+                .translation("config.safepaths.creativePlayersCreatePaths")
+                .define("creativePlayersCreatePaths", true);
 
         CONSTRUCTION_TIME = builder
                 .comment("Ticks from the first counted pass to reach requiredPasses. Later passes do not extend this window. 24,000 ticks = 1 Minecraft day.")

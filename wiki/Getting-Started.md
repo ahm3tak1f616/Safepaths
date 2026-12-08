@@ -1,8 +1,8 @@
 # Getting started
 
-These instructions cover **Safepaths 2.5.0** on both supported editions.
+These instructions cover **Safepaths 2.5.1** on both supported editions.
 
-Check the version installed in your Mods list or server log. New 2.5.0 settings and per-rule speed overrides are not provided by older 2.0.x jars; use the [configuration version note](Configuration-Guide#version-scope) when following examples.
+Check the version installed in your Mods list or server log. Settings added in 2.5.x and per-rule speed overrides are not provided by older 2.0.x jars; use the [configuration version note](Configuration-Guide#version-scope) when following examples.
 
 ## Install
 
@@ -35,6 +35,6 @@ The settings tabs control creation, decay, and speed separately. Use **Block Con
 
 Operators can use [`/safepaths inspect`](Inspect-Command) to diagnose path progress, speed, and restoration.
 
-## Update to 2.5.0
+## Update to 2.5.1
 
 Back up your world, replace the old Safepaths jar with the matching new one, and restart. Existing configuration and path records remain readable. New switches use their defaults; older conversions without a speed override keep inheriting the global bonus. GUI speed fields use percentages (enter `12.5` for +12.5%); TOML stores fractions (`0.125`). The safety fixes prevent new holes from unsupported falling terrain; they do not repair missing blocks from older versions.

@@ -35,7 +35,7 @@ MineColonies citizens can form paths as they travel. Colony permissions apply, a
 </tr>
 </table>
 
-## New in 2.5.0
+## New in 2.5
 
 - **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking.
 - **Choose blocks visually:** compact settings tabs, source-to-road previews, and a searchable inventory-style block picker.
@@ -56,7 +56,7 @@ Choose the jar that matches **both** your Minecraft version and loader:
 
 **Playing on a server?** Install Safepaths on the server. Clients do not need it to use the paths or speed bonus. Settings are controlled by the server owner.
 
-**Updating to 2.5.0?** Back up your world and replace the previous Safepaths jar. Keep only one installed version. Existing configs and path records remain supported; conversion entries without `@ speed` keep using the global bonus.
+**Updating to 2.5.1?** Back up your world and replace the previous Safepaths jar. Keep only one installed version. Existing configs and path records remain supported; conversion entries without `@ speed` keep using the global bonus.
 
 ## Settings
 
@@ -117,8 +117,8 @@ The first build downloads Minecraft and the development dependencies. `build` co
 
 ```text
 build/libs/
-├── safepaths-2.5.0-1.20.1-forge.jar
-└── safepaths-2.5.0-1.21.1-neoforge.jar
+├── safepaths-2.5.1-1.20.1-forge.jar
+└── safepaths-2.5.1-1.21.1-neoforge.jar
 ```
 
 Use these jars in Minecraft. An edition's `-sources.jar` or `-javadoc.jar` is a developer artifact, not an installable mod.
@@ -148,6 +148,6 @@ Run from the repository root. On Linux and macOS, replace `.\gradlew.bat` with `
 
 </details>
 
-**Where to edit:** shared behavior and resources live in `common/`. Loader events, screens, and API adapters live in `forge-1.20.1/` and `neoforge-1.21.1/`. Both are maintained on `main`, with one `mod_version` in the root `gradle.properties`.
+**Where to edit:** shared behavior, screens, tests, and resources live in `common/`. Loader events, config specs, and API adapters live in `forge-1.20.1/` and `neoforge-1.21.1/`. Both are maintained on `main`, with one `mod_version` in the root `gradle.properties`.
 
 [Development guide](docs/DEVELOPMENT.md)

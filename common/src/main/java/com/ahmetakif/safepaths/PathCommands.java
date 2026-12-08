@@ -88,6 +88,9 @@ public final class PathCommands {
         if (player != null && PathConfig.SNEAK_PREVENTS_PATH_CREATION.get() && player.isShiftKeyDown()) {
             return message("sneaking", "Sneaking prevents new construction passes");
         }
+        if (player != null && !PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.get() && player.isCreative()) {
+            return message("creative", "Creative mode prevents new construction passes");
+        }
         if (player != null && !PathCreationEvent.canTrample(level, pos, player)) return message("permission", "MineColonies permissions prevent this change");
         BlockState target = PathCreationEvent.determinePathState(state);
         if (!PathCreationEvent.isPathable(state) || target == null) return message("unsupported", "No applicable path conversion");

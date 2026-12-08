@@ -116,6 +116,7 @@ tasks.register('verifyJars') {
                         "data/safepaths/tags/${neo ? 'block' : 'blocks'}/is_path.json",
                         "data/safepaths/tags/${neo ? 'entity_type' : 'entity_types'}/path_creators.json",
                         "data/safepaths/tags/${neo ? 'entity_type' : 'entity_types'}/path_blocked.json",
+                        "data/safepaths/tags/${neo ? 'entity_type' : 'entity_types'}/no_speed_boost.json",
                         'icon.png',
                         'com/ahmetakif/safepaths/PathCreationEvent.class',
                         'com/ahmetakif/safepaths/PathMemorySavedData.class',
@@ -148,8 +149,8 @@ tasks.register('verifyJars') {
                         throw new GradleException("Wrong ${language} description in ${artifact.name}")
                     }
                 }
-                if (!neo && !metadata.contains('displayTest="IGNORE_SERVER_VERSION"')) {
-                    throw new GradleException("Forge client compatibility must be optional in ${artifact.name}")
+                if (!metadata.contains('displayTest="IGNORE_SERVER_VERSION"')) {
+                    throw new GradleException("Client compatibility must be optional in ${artifact.name}")
                 }
                 zip.entries().each { entry ->
                     if (entry.name.endsWith('.class')) {
