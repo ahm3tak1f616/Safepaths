@@ -12,6 +12,8 @@ Let journeys shape the world: footsteps form paths, roads speed up travel, and u
 
 [Install](#install) · [Settings](#settings) · [Compatibility](#compatibility) · [Wiki](https://github.com/ahm3tak1f616/Safepaths/wiki)
 
+> 🔊 **Playing with MineColonies?** Pair Safepaths with my companion mod, **AmbientColony** — positional client-side soundscapes for 52 buildings, belfry bells, and living town ambience with zero server overhead. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/ambientcolony-minecolonies))
+
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -37,9 +39,10 @@ MineColonies citizens can form paths as they travel. Colony permissions apply, a
 
 ## New in 2.5
 
-- **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking.
+- **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking or in Creative mode.
 - **Choose blocks visually:** compact settings tabs, source-to-road previews, and a searchable inventory-style block picker.
 - **Keep changes together:** the main **Done** saves settings and conversions; **Cancel** discards the whole draft.
+- **Refined in 2.5.1:** `#safepaths:no_speed_boost` entity exemptions, tag-driven road and terrain detection, NeoForge server-list compatibility, and reduced server-tick overhead.
 
 ## Install
 
@@ -89,7 +92,7 @@ Other soils and road materials can be added through the conversion editor or [da
 
 [Wiki](https://github.com/ahm3tak1f616/Safepaths/wiki) · [Changelog](CHANGELOG.md) · [Support development on Patreon](https://www.patreon.com/ahmetakif616)
 
-**Modpacks are welcome with credit.** All Rights Reserved; standalone redistribution is not permitted. See [LICENSE](LICENSE).
+**Modpacks are welcome with credit.** Mod code is licensed under the **GNU GPLv3** ([LICENSE](LICENSE)).
 
 ## Development
 
