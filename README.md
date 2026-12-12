@@ -1,61 +1,40 @@
 # Safepaths
 
-<p align="center">
-  <img src="docs/assets/safepaths-banner-2.5.png" alt="A golden path winds across a grassy island toward subtle timber-framed settlement silhouettes." width="1000">
-</p>
+![A golden path winds across a grassy island toward subtle timber-framed settlement silhouettes.](https://raw.githubusercontent.com/ahm3tak1f616/Safepaths/main/docs/assets/safepaths-banner-2.5.png)
 
 Let journeys shape the world: footsteps form paths, roads speed up travel, and unused trails return to nature. Customize your paths and pace, with optional MineColonies support for citizen-made paths that respect colony permissions.
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/safepaths)
-[![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/safepaths)
-[![GitHub Releases](https://img.shields.io/badge/GitHub-Releases-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahm3tak1f616/Safepaths/releases)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/safepaths) [![Modrinth](https://img.shields.io/badge/Modrinth-Download-1BD96A?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/safepaths) [![DevStand](https://www.devstand.com/xenotokens/badge.svg)](https://www.devstand.com/safepaths) [![GitHub Releases](https://img.shields.io/badge/GitHub-Releases-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahm3tak1f616/Safepaths/releases)
 
 [Install](#install) · [Settings](#settings) · [Compatibility](#compatibility) · [Wiki](https://github.com/ahm3tak1f616/Safepaths/wiki)
 
-> 🔊 **Playing with MineColonies?** Pair Safepaths with my companion mod, **AmbientColony** — positional client-side soundscapes for 52 buildings, belfry bells, and living town ambience with zero server overhead. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/ambientcolony-minecolonies))
+> 🔊 **Playing with MineColonies?** Pair Safepaths with my companion mod, **AmbientColony** — positional client-side soundscapes for 52 buildings, belfry bells, and living town ambience with zero server overhead. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/ambientcolony) · [Modrinth](https://modrinth.com/mod/ambientcolony))
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>👣 Trails shaped by your journeys</h3>
-The routes you walk become part of the landscape. Grass, dirt, sand, and other supported ground turn into paths after repeated use — <strong>20 passes within one Minecraft day</strong> by default. Want to keep a patch untouched? Enable ground protection while sneaking.
-</td>
-<td width="50%" valign="top">
-<h3>⚡ Roads that reward the journey</h3>
-Enjoy a <strong>20% road speed bonus</strong> by default, or set a different bonus for each conversion. Grass and sand can lead to the same path block while keeping their own bonuses. Add permanent roads from your favorite building materials, too.
-</td>
-</tr>
-<tr>
-<td valign="top">
-<h3>🌿 Let nature take the path back</h3>
-Unused tracked paths return to their original terrain after <strong>three Minecraft days</strong> by default. Creation and decay have separate switches, so you choose how the landscape changes. Placed and shovel-made paths are not automatically given a decay timer.
-</td>
-<td valign="top">
-<h3>🏘️ At home in your colony</h3>
-MineColonies citizens can form paths as they travel. Colony permissions apply, and farmland, inventories, and MineColonies blocks are protected. <strong>MineColonies is optional</strong> — Safepaths also works on its own.
-</td>
-</tr>
-</table>
+| 👣 Trails shaped by your journeys                                                                                                                                                                                                                                             | ⚡ Roads that reward the journey                                                                                                                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The routes you walk become part of the landscape. Grass, dirt, sand, and other supported ground turn into paths after repeated use — <strong>20 passes within one Minecraft day</strong> by default. Want to keep a patch untouched? Enable ground protection while sneaking. | Enjoy a <strong>20% road speed bonus</strong> by default, or set a different bonus for each conversion. Grass and sand can lead to the same path block while keeping their own bonuses. Add permanent roads from your favorite building materials, too. |
+| <strong>🌿 Let nature take the path back</strong>                                                                                                                                                                                                                             | <strong>🏘️ At home in your colony</strong>                                                                                                                                                                                                             |
+| Unused tracked paths return to their original terrain after <strong>three Minecraft days</strong> by default. Creation and decay have separate switches, so you choose how the landscape changes. Placed and shovel-made paths are not automatically given a decay timer.     | MineColonies citizens can form paths as they travel. Colony permissions apply, and farmland, inventories, and MineColonies blocks are protected. <strong>MineColonies is optional</strong> — Safepaths also works on its own.                           |
 
 ## New in 2.5
 
-- **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking or in Creative mode.
-- **Choose blocks visually:** compact settings tabs, source-to-road previews, and a searchable inventory-style block picker.
-- **Keep changes together:** the main **Done** saves settings and conversions; **Cancel** discards the whole draft.
-- **Refined in 2.5.1:** `#safepaths:no_speed_boost` entity exemptions, tag-driven road and terrain detection, NeoForge server-list compatibility, and reduced server-tick overhead.
+*   **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking or in Creative mode.
+*   **Choose blocks visually:** compact settings tabs, source-to-road previews, and a searchable inventory-style block picker.
+*   **Keep changes together:** the main **Done** saves settings and conversions; **Cancel** discards the whole draft.
+*   **Refined in 2.5.1:** `#safepaths:no_speed_boost` entity exemptions, tag-driven road and terrain detection, NeoForge server-list compatibility, and reduced server-tick overhead.
 
 ## Install
 
 Choose the jar that matches **both** your Minecraft version and loader:
 
-| Minecraft | Loader | Java | File ending |
-| --- | --- | --- | --- |
-| **1.21.1** | NeoForge 21.1.235+ | 21 | `-1.21.1-neoforge.jar` |
-| **1.20.1** | Forge 47.3.0+ | 17 | `-1.20.1-forge.jar` |
+| Minecraft               | Loader             | Java | File ending                       | Status    |
+| ----------------------- | ------------------ | ---- | --------------------------------- | --------- |
+| <strong>1.21.1</strong> | NeoForge 21.1.235+ | 21   | <code>-1.21.1-neoforge.jar</code> | Available |
+| <strong>1.20.1</strong> | Forge 47.3.0+      | 17   | <code>-1.20.1-forge.jar</code>    | Available |
 
-1. Install the matching loader and download Safepaths from a link above.
-2. Put **one matching Safepaths jar** in your instance's `mods` folder.
-3. Start the game and walk a short route back and forth to try it.
+1.  Install **NeoForge 21.1.235+** (Minecraft **1.21.1**) or **Forge 47.3.0+** (Minecraft **1.20.1**).
+2.  Drop the matching JAR (e.g., `safepaths-2.5.1-1.21.1-neoforge.jar` or `safepaths-2.5.1-1.20.1-forge.jar`) into your instance's `mods/` folder.
+3.  Launch the game and walk a short route back and forth to try it.
 
 **Playing on a server?** Install Safepaths on the server. Clients do not need it to use the paths or speed bonus. Settings are controlled by the server owner.
 
@@ -63,13 +42,11 @@ Choose the jar that matches **both** your Minecraft version and loader:
 
 ## Settings
 
-Open **Mods → Safepaths → Config**. Choose **Creation**, **Decay**, or **Speed**, then open **Block Conversions...** to edit your ground and road choices.
+Open **Mods → Safepaths → Config**. Choose **Creation**, **Decay**, or **Speed**, then open **Block Conversions…** to edit your ground and road choices.
 
-**Your roads, your pace.** Enter `12.5` or `12,5` for a +12.5% bonus. Leave a rule's speed empty to use the global bonus, or enter `0` for no bonus. Time values show their tick unit beside the field.
-
-**Permanent roads:** choose the same block for source and road. Gravel already works this way by default. Missing-mod rules stay in your list as inactive entries.
-
-**Need to inspect a path?** Operators can use `/safepaths inspect` to see progress, the selected speed, decay, and protection status. The command and its messages also work for clients without Safepaths installed.
+*   **Your roads, your pace:** Enter `12.5` or `12,5` for a +12.5% bonus. Leave a rule's speed empty to use the global bonus, or enter `0` for no bonus. Time values show their tick unit beside the field.
+*   **Permanent roads:** Choose the same block for source and road. Gravel already works this way by default. Missing-mod rules stay in your list as inactive entries.
+*   **Inspect command:** Operators can use `/safepaths inspect` to see progress, the selected speed, decay, and protection status. The command and its messages also work for clients without Safepaths installed.
 
 [All settings](https://github.com/ahm3tak1f616/Safepaths/wiki/Configuration-Guide) · [Conversion editor](https://github.com/ahm3tak1f616/Safepaths/wiki/In-Game-Configuration-and-GUI) · [Inspect command](https://github.com/ahm3tak1f616/Safepaths/wiki/Inspect-Command)
 
@@ -77,22 +54,22 @@ Open **Mods → Safepaths → Config**. Choose **Creation**, **Decay**, or **Spe
 
 Safepaths works on its own. These integrations are optional:
 
-| Mod | What Safepaths adds |
-| --- | --- |
-| **MineColonies** | Citizen-made paths and colony permission checks. |
-| **Oh The Biomes We've Gone** | Default conversions for selected lush and sandy soils. |
-| **Biomes O' Plenty** | A default conversion for origin grass. |
-| **Regions Unexplored** | Default conversions for peat, silt, and chalk soils. |
+| Mod                                       | Status   | Notes                                                  |
+| ----------------------------------------- | -------- | ------------------------------------------------------ |
+| <strong>MineColonies</strong>             | Optional | Citizen-made paths and colony permission checks.       |
+| <strong>Oh The Biomes We've Gone</strong> | Optional | Default conversions for selected lush and sandy soils. |
+| <strong>Biomes O' Plenty</strong>         | Optional | Default conversion for origin grass.                   |
+| <strong>Regions Unexplored</strong>       | Optional | Default conversions for peat, silt, and chalk soils.   |
 
 Other soils and road materials can be added through the conversion editor or [datapack tags](https://github.com/ahm3tak1f616/Safepaths/wiki/Block-and-Entity-Tags). Each optional mod must match your Minecraft version and loader.
 
 ## Help and support
 
-[**Report a bug**](https://github.com/ahm3tak1f616/Safepaths/issues) with your Minecraft, loader, and Safepaths versions, reproduction steps, and a relevant log or screenshot.
+**[Report a bug](https://github.com/ahm3tak1f616/Safepaths/issues)** with your Minecraft, loader, and Safepaths versions, reproduction steps, and a relevant log or screenshot.
 
-[Wiki](https://github.com/ahm3tak1f616/Safepaths/wiki) · [Changelog](CHANGELOG.md) · [Support development on Patreon](https://www.patreon.com/ahmetakif616)
+[Wiki](https://github.com/ahm3tak1f616/Safepaths/wiki) · [Changelog](https://github.com/ahm3tak1f616/Safepaths/blob/main/CHANGELOG.md) · [Support development on Patreon](https://www.patreon.com/ahmetakif616)
 
-**Modpacks are welcome with credit.** Mod code is licensed under the **GNU GPLv3** ([LICENSE](LICENSE)).
+**Modpacks are welcome with credit.** Mod code is licensed under the **GNU GPLv3** ([LICENSE](https://github.com/ahm3tak1f616/Safepaths/blob/main/LICENSE)).
 
 ## Development
 
