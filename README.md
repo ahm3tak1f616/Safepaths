@@ -10,7 +10,7 @@ Let journeys shape the world: footsteps form paths, roads speed up travel, and u
 
 > 🏘️ **Playing with MineColonies?** Complete the trilogy with my companion mods:
 > - **AmbientColony** — positional client-side soundscapes for 52 buildings, belfry bells, and living town ambience with zero server overhead. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/ambientcolony) · [Modrinth](https://modrinth.com/mod/ambientcolony))
-> - **Craftsense** — automatic, progression-safe recipe teaching for MineColonies crafters that respects building levels, University research, and manual slots. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/craftsense) · [Modrinth](https://modrinth.com/mod/craftsense))
+> - **RecipeSense** — automatic, progression-safe recipe teaching for MineColonies crafters that respects building levels, University research, and manual slots. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/recipesense) · [Modrinth](https://modrinth.com/mod/recipesense))
 
 <table>
 <tr>
