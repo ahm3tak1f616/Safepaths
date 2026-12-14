@@ -8,13 +8,32 @@ Let journeys shape the world: footsteps form paths, roads speed up travel, and u
 
 [Install](#install) · [Settings](#settings) · [Compatibility](#compatibility) · [Wiki](https://github.com/ahm3tak1f616/Safepaths/wiki)
 
-> 🔊 **Playing with MineColonies?** Pair Safepaths with my companion mod, **AmbientColony** — positional client-side soundscapes for 52 buildings, belfry bells, and living town ambience with zero server overhead. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/ambientcolony) · [Modrinth](https://modrinth.com/mod/ambientcolony))
+> 🏘️ **Playing with MineColonies?** Complete the trilogy with my companion mods:
+> - **AmbientColony** — positional client-side soundscapes for 52 buildings, belfry bells, and living town ambience with zero server overhead. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/ambientcolony) · [Modrinth](https://modrinth.com/mod/ambientcolony))
+> - **Craftsense** — automatic, progression-safe recipe teaching for MineColonies crafters that respects building levels, University research, and manual slots. ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/craftsense) · [Modrinth](https://modrinth.com/mod/craftsense))
 
-| 👣 Trails shaped by your journeys                                                                                                                                                                                                                                             | ⚡ Roads that reward the journey                                                                                                                                                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The routes you walk become part of the landscape. Grass, dirt, sand, and other supported ground turn into paths after repeated use — <strong>20 passes within one Minecraft day</strong> by default. Want to keep a patch untouched? Enable ground protection while sneaking. | Enjoy a <strong>20% road speed bonus</strong> by default, or set a different bonus for each conversion. Grass and sand can lead to the same path block while keeping their own bonuses. Add permanent roads from your favorite building materials, too. |
-| <strong>🌿 Let nature take the path back</strong>                                                                                                                                                                                                                             | <strong>🏘️ At home in your colony</strong>                                                                                                                                                                                                             |
-| Unused tracked paths return to their original terrain after <strong>three Minecraft days</strong> by default. Creation and decay have separate switches, so you choose how the landscape changes. Placed and shovel-made paths are not automatically given a decay timer.     | MineColonies citizens can form paths as they travel. Colony permissions apply, and farmland, inventories, and MineColonies blocks are protected. <strong>MineColonies is optional</strong> — Safepaths also works on its own.                           |
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>👣 Trails shaped by your journeys</h3>
+The routes you walk become part of the landscape. Grass, dirt, sand, and other supported ground turn into paths after repeated use — <strong>20 passes within one Minecraft day</strong> by default. Want to keep a patch untouched? Enable ground protection while sneaking.
+</td>
+<td width="50%" valign="top">
+<h3>⚡ Roads that reward the journey</h3>
+Enjoy a <strong>20% road speed bonus</strong> by default, or set a different bonus for each conversion. Grass and sand can lead to the same path block while keeping their own bonuses. Add permanent roads from your favorite building materials, too.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<h3>🌿 Let nature take the path back</h3>
+Unused tracked paths return to their original terrain after <strong>three Minecraft days</strong> by default. Creation and decay have separate switches, so you choose how the landscape changes. Placed and shovel-made paths are not automatically given a decay timer.
+</td>
+<td valign="top">
+<h3>🏘️ At home in your colony</h3>
+MineColonies citizens can form paths as they travel. Colony permissions apply, and farmland, inventories, and MineColonies blocks are protected. <strong>MineColonies is optional</strong> — Safepaths also works on its own.
+</td>
+</tr>
+</table>
 
 ## New in 2.5
 
