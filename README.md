@@ -40,7 +40,6 @@ MineColonies citizens can form paths as they travel. Colony permissions apply, a
 *   **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking or in Creative mode.
 *   **Choose blocks visually:** compact settings tabs, source-to-road previews, and a searchable inventory-style block picker.
 *   **Keep changes together:** the main **Done** saves settings and conversions; **Cancel** discards the whole draft.
-*   **Refined in 2.5.1:** `#safepaths:no_speed_boost` entity exemptions, tag-driven road and terrain detection, NeoForge server-list compatibility, and reduced server-tick overhead.
 
 ## Install
 
