@@ -79,7 +79,7 @@ tasks.register('verifyDescriptions') {
             throw new GradleException('mod_description must contain 1–250 characters')
         }
         def introductions = [
-                'README.md': ~(/(<\/p>\r?\n\r?\n)([^\r\n]+)(?=\r?\n)/),
+                'README.md': ~(/((?:<\/p>|!\[[^\r\n]*\]\([^\r\n]+\))\r?\n\r?\n)([^\r\n]+)(?=\r?\n)/),
                 'wiki/Home.md': ~(/(^# [^\r\n]+\r?\n\r?\n)([^\r\n]+)(?=\r?\n)/)
         ]
         introductions.each { path, pattern ->

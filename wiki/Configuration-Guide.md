@@ -4,7 +4,7 @@ Safepaths uses `config/safepaths-common.toml`. In singleplayer, use **Mods → S
 
 ## Version scope
 
-**This reference describes Safepaths 2.5.1.** Check the version installed in the Mods list or server log before copying settings. The separate creation/decay switches, sneaking option, and `@ speed` rule suffix require 2.5.0+, and `creativePlayersCreatePaths` requires 2.5.1+; older 2.0.x releases do not provide them. A newer wiki page does not mean an older installed jar has these features. Check the [release list](https://github.com/ahm3tak1f616/Safepaths/releases) for the files actually published.
+**This reference describes Safepaths 2.5.2.** Check the version installed in the Mods list or server log before copying settings. The separate creation/decay switches, sneaking option, and `@ speed` rule suffix require 2.5.0+, and `creativePlayersCreatePaths` requires 2.5.1+; older 2.0.x releases do not provide them. A newer wiki page does not mean an older installed jar has these features. Check the [release list](https://github.com/ahm3tak1f616/Safepaths/releases) for the files actually published.
 
 ## Settings
 

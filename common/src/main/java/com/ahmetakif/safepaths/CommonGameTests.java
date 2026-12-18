@@ -18,9 +18,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.RedstoneWallTorchBlock;
+import net.minecraft.world.level.block.SeaPickleBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TripWireHookBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -97,6 +107,10 @@ final class CommonGameTests {
         add(tests, "creativemodetogglecontrolspathconstruction", h -> creativeModeToggleControlsPathConstruction(h, adapter));
         add(tests, "invalidrulesareskippedwithoutbreakingvalidrules", CommonGameTests::invalidRulesAreSkippedWithoutBreakingValidRules);
         add(tests, "tagcacheinvalidationrefreshespathchecks", CommonGameTests::tagCacheInvalidationRefreshesPathChecks);
+        add(tests, "groundundersupportedblocksisnottrampled", h -> groundUnderSupportedBlocksIsNotTrampled(h, adapter));
+        add(tests, "groundunderfoliageandfencegatesstillformspaths", h -> groundUnderFoliageAndFenceGatesStillFormsPaths(h, adapter));
+        add(tests, "sideattachedblocksprotectsupportingledge", h -> sideAttachedBlocksProtectSupportingLedge(h, adapter));
+        add(tests, "decaydefersunderbuiltstructuresoncustomroads", CommonGameTests::decayDefersUnderBuiltStructuresOnCustomRoads);
         return tests;
     }
 
@@ -818,5 +832,199 @@ final class CommonGameTests {
         helper.assertTrue(PathCreationEvent.isPathBlock(Blocks.DIRT_PATH.defaultBlockState()),
                 "Path block checks must remain accurate after cache invalidation");
         helper.succeed();
+    }
+
+    private static void groundUnderSupportedBlocksIsNotTrampled(GameTestHelper helper, Adapter adapter) {
+        int required = PathConfig.REQUIRED_PASSES.get();
+        boolean creation = PathConfig.ENABLE_PATH_CREATION.get();
+        boolean sneak = PathConfig.SNEAK_PREVENTS_PATH_CREATION.get();
+        boolean creative = PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.get();
+        PathMemorySavedData memory = PathMemorySavedData.get(helper.getLevel());
+        BlockPos pos = helper.absolutePos(DECAY_ROAD);
+        try {
+            PathConfig.ENABLE_PATH_CREATION.set(true);
+            PathConfig.SNEAK_PREVENTS_PATH_CREATION.set(false);
+            PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.set(true);
+            helper.setBlock(DECAY_ROAD.below(), Blocks.STONE);
+
+            PathConfig.REQUIRED_PASSES.set(20);
+            helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+            helper.setBlock(DECAY_ROAD, Blocks.GRASS_BLOCK);
+            helper.setBlock(DECAY_ROAD.above(), Blocks.RAIL);
+            memory.clearAt(pos);
+            stepOn(helper, adapter, DECAY_ROAD);
+            helper.assertBlockPresent(Blocks.GRASS_BLOCK, DECAY_ROAD);
+            helper.assertBlockPresent(Blocks.RAIL, DECAY_ROAD.above());
+            helper.assertTrue(!memory.hasTrample(pos), "Protected surface blocks must not accumulate trample passes");
+            helper.assertTrue(!PathCreationEvent.canReplaceAt(helper.getLevel(), pos,
+                    Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT_PATH.defaultBlockState()),
+                    "canReplaceAt must reject terrain under rails");
+
+            PathConfig.REQUIRED_PASSES.set(1);
+            List<BlockState> surfaces = List.of(
+                    Blocks.RAIL.defaultBlockState(),
+                    Blocks.POWERED_RAIL.defaultBlockState(),
+                    Blocks.REDSTONE_WIRE.defaultBlockState(),
+                    Blocks.TORCH.defaultBlockState(),
+                    Blocks.REPEATER.defaultBlockState(),
+                    Blocks.STONE_PRESSURE_PLATE.defaultBlockState(),
+                    Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR),
+                    Blocks.OAK_SIGN.defaultBlockState(),
+                    Blocks.WHITE_CARPET.defaultBlockState(),
+                    Blocks.OAK_SAPLING.defaultBlockState(),
+                    Blocks.CHEST.defaultBlockState(),
+                    Blocks.SWEET_BERRY_BUSH.defaultBlockState(),
+                    Blocks.SEA_PICKLE.defaultBlockState().setValue(SeaPickleBlock.WATERLOGGED, false),
+                    Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 2),
+                    Blocks.WATER.defaultBlockState(),
+                    Blocks.SEAGRASS.defaultBlockState()
+            );
+            for (BlockState surface : surfaces) {
+                helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+                helper.setBlock(DECAY_ROAD, Blocks.DIRT);
+                helper.setBlock(DECAY_ROAD.above(), surface);
+                memory.clearAt(pos);
+                stepOn(helper, adapter, DECAY_ROAD);
+                helper.assertBlockPresent(Blocks.DIRT, DECAY_ROAD);
+                helper.assertBlockPresent(surface.getBlock(), DECAY_ROAD.above());
+                helper.assertTrue(!memory.hasTrample(pos),
+                        "Surface block must prevent trample passes: " + surface.getBlock());
+            }
+        } finally {
+            helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+            memory.clearAt(pos);
+            PathConfig.REQUIRED_PASSES.set(required);
+            PathConfig.ENABLE_PATH_CREATION.set(creation);
+            PathConfig.SNEAK_PREVENTS_PATH_CREATION.set(sneak);
+            PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.set(creative);
+        }
+        helper.succeed();
+    }
+
+    private static void groundUnderFoliageAndFenceGatesStillFormsPaths(GameTestHelper helper, Adapter adapter) {
+        int required = PathConfig.REQUIRED_PASSES.get();
+        boolean creation = PathConfig.ENABLE_PATH_CREATION.get();
+        boolean sneak = PathConfig.SNEAK_PREVENTS_PATH_CREATION.get();
+        boolean creative = PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.get();
+        PathMemorySavedData memory = PathMemorySavedData.get(helper.getLevel());
+        BlockPos pos = helper.absolutePos(DECAY_ROAD);
+        try {
+            PathConfig.REQUIRED_PASSES.set(1);
+            PathConfig.ENABLE_PATH_CREATION.set(true);
+            PathConfig.SNEAK_PREVENTS_PATH_CREATION.set(false);
+            PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.set(true);
+            helper.setBlock(DECAY_ROAD.below(), Blocks.STONE);
+
+            List<BlockState> surfaces = List.of(
+                    Blocks.AIR.defaultBlockState(),
+                    adapter.shortGrass().defaultBlockState(),
+                    Blocks.POPPY.defaultBlockState(),
+                    Blocks.SNOW.defaultBlockState(),
+                    Blocks.OAK_FENCE_GATE.defaultBlockState().setValue(FenceGateBlock.OPEN, true)
+            );
+            for (BlockState surface : surfaces) {
+                helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+                helper.setBlock(DECAY_ROAD, Blocks.GRASS_BLOCK);
+                helper.setBlock(DECAY_ROAD.above(), surface);
+                memory.clearAt(pos);
+                stepOn(helper, adapter, DECAY_ROAD);
+                helper.assertBlockPresent(Blocks.DIRT_PATH, DECAY_ROAD);
+                if (surface.getBlock() instanceof FenceGateBlock) {
+                    helper.assertBlockPresent(Blocks.OAK_FENCE_GATE, DECAY_ROAD.above());
+                }
+            }
+        } finally {
+            helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+            memory.clearAt(pos);
+            PathConfig.REQUIRED_PASSES.set(required);
+            PathConfig.ENABLE_PATH_CREATION.set(creation);
+            PathConfig.SNEAK_PREVENTS_PATH_CREATION.set(sneak);
+            PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.set(creative);
+        }
+        helper.succeed();
+    }
+
+    private static void sideAttachedBlocksProtectSupportingLedge(GameTestHelper helper, Adapter adapter) {
+        int required = PathConfig.REQUIRED_PASSES.get();
+        boolean creation = PathConfig.ENABLE_PATH_CREATION.get();
+        boolean sneak = PathConfig.SNEAK_PREVENTS_PATH_CREATION.get();
+        boolean creative = PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.get();
+        PathMemorySavedData memory = PathMemorySavedData.get(helper.getLevel());
+        BlockPos pos = helper.absolutePos(DECAY_ROAD);
+        try {
+            PathConfig.REQUIRED_PASSES.set(1);
+            PathConfig.ENABLE_PATH_CREATION.set(true);
+            PathConfig.SNEAK_PREVENTS_PATH_CREATION.set(false);
+            PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.set(true);
+            helper.setBlock(DECAY_ROAD.below(), Blocks.STONE);
+            helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+
+            List<BlockState> attachments = List.of(
+                    Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST),
+                    Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST),
+                    Blocks.REDSTONE_WALL_TORCH.defaultBlockState().setValue(RedstoneWallTorchBlock.FACING, Direction.EAST),
+                    Blocks.TRIPWIRE_HOOK.defaultBlockState().setValue(TripWireHookBlock.FACING, Direction.EAST),
+                    Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.WALL).setValue(LeverBlock.FACING, Direction.EAST),
+                    Blocks.STONE_BUTTON.defaultBlockState().setValue(ButtonBlock.FACE, AttachFace.WALL).setValue(ButtonBlock.FACING, Direction.EAST)
+            );
+            for (BlockState attachment : attachments) {
+                helper.setBlock(DECAY_ROAD.east(), Blocks.AIR);
+                helper.setBlock(DECAY_ROAD, Blocks.GRASS_BLOCK);
+                helper.setBlock(DECAY_ROAD.east(), attachment);
+                memory.clearAt(pos);
+                stepOn(helper, adapter, DECAY_ROAD);
+                helper.assertBlockPresent(Blocks.GRASS_BLOCK, DECAY_ROAD);
+                helper.assertBlockPresent(attachment.getBlock(), DECAY_ROAD.east());
+                helper.assertTrue(!memory.hasTrample(pos),
+                        "Side-attached block must protect its supporting ledge: " + attachment.getBlock());
+            }
+
+            helper.setBlock(DECAY_ROAD.east(), Blocks.AIR);
+            helper.setBlock(DECAY_ROAD.east(2), Blocks.STONE);
+            helper.setBlock(DECAY_ROAD, Blocks.GRASS_BLOCK);
+            helper.setBlock(DECAY_ROAD.east(), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.WEST));
+            memory.clearAt(pos);
+            stepOn(helper, adapter, DECAY_ROAD);
+            helper.assertBlockPresent(Blocks.DIRT_PATH, DECAY_ROAD);
+            helper.assertBlockPresent(Blocks.WALL_TORCH, DECAY_ROAD.east());
+        } finally {
+            helper.setBlock(DECAY_ROAD.east(), Blocks.AIR);
+            helper.setBlock(DECAY_ROAD.east(2), Blocks.AIR);
+            memory.clearAt(pos);
+            PathConfig.REQUIRED_PASSES.set(required);
+            PathConfig.ENABLE_PATH_CREATION.set(creation);
+            PathConfig.SNEAK_PREVENTS_PATH_CREATION.set(sneak);
+            PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.set(creative);
+        }
+        helper.succeed();
+    }
+
+    private static void decayDefersUnderBuiltStructuresOnCustomRoads(GameTestHelper helper) {
+        helper.setBlock(DECAY_ROAD.below(), Blocks.STONE);
+        helper.setBlock(DECAY_ROAD, Blocks.STONE_BRICKS);
+        helper.setBlock(DECAY_ROAD.above(), Blocks.CHEST);
+        BlockPos pos = helper.absolutePos(DECAY_ROAD);
+        PathMemorySavedData memory = PathMemorySavedData.get(helper.getLevel());
+        memory.putPath(pos, new PathMemorySavedData.PathData(
+                Blocks.GRASS_BLOCK.defaultBlockState(),
+                Blocks.STONE_BRICKS,
+                helper.getLevel().getGameTime() - PathConfig.DECAY_TIME.get() - 100
+        ));
+
+        helper.runAfterDelay(40, () -> {
+            helper.assertBlockPresent(Blocks.STONE_BRICKS, DECAY_ROAD);
+            helper.assertBlockPresent(Blocks.CHEST, DECAY_ROAD.above());
+            helper.assertTrue(memory.getPath(pos) != null, "Deferred custom-road decay must retain its record");
+            helper.assertTrue(!PathCreationEvent.canReplaceAt(helper.getLevel(), pos,
+                    Blocks.STONE_BRICKS.defaultBlockState(), Blocks.GRASS_BLOCK.defaultBlockState()),
+                    "canReplaceAt must block decay under placed structures");
+            helper.setBlock(DECAY_ROAD.above(), Blocks.AIR);
+        });
+        helper.runAfterDelay(80, () -> {
+            helper.assertBlockPresent(Blocks.GRASS_BLOCK, DECAY_ROAD);
+            helper.assertTrue(memory.getPath(pos) == null,
+                    "Custom road should decay once the built structure above is removed");
+            helper.succeed();
+        });
     }
 }
