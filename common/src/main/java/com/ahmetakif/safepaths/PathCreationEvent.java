@@ -16,9 +16,22 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.RedstoneWallTorchBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
+import net.minecraft.world.level.block.TripWireHookBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,12 +49,87 @@ public class PathCreationEvent {
 
     private static final boolean MINECOLONIES_LOADED = PathPlatform.isModLoaded("minecolonies");
     private static final Map<Entity, BlockPos> LAST_POSITIONS = new WeakHashMap<>();
+    private static final ThreadLocal<BlockPos.MutableBlockPos> CHECK_POS = ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
 
     private record RevertEntry(BlockPos pos, BlockState state) {}
 
     static boolean canRemainAt(ServerLevel level, BlockPos pos, BlockState state) {
         return state.canSurvive(level, pos) && (!(state.getBlock() instanceof FallingBlock)
                 || !FallingBlock.isFree(level.getBlockState(pos.below())));
+    }
+
+    static boolean canReplaceAt(ServerLevel level, BlockPos pos, BlockState currentState, BlockState nextState) {
+        return canRemainAt(level, pos, nextState)
+                && canTrampleUnder(level, pos)
+                && !hasSideAttachment(level, pos, currentState, nextState);
+    }
+
+    private static boolean canTrampleUnder(ServerLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos abovePos = CHECK_POS.get().setWithOffset(pos, Direction.UP);
+        BlockState above = level.getBlockState(abovePos);
+        if (above.isAir()) {
+            return true;
+        }
+        if (!above.getFluidState().isEmpty() || PathConversionRule.isProtectedSource(above)) {
+            return false;
+        }
+        Block block = above.getBlock();
+        if (block instanceof SnowLayerBlock) {
+            return above.getValue(SnowLayerBlock.LAYERS) == 1;
+        }
+        if (above.canBeReplaced() || block instanceof FenceGateBlock) {
+            return true;
+        }
+        return block instanceof BushBlock
+                && !above.is(BlockTags.SAPLINGS)
+                && !above.is(BlockTags.CROPS)
+                && !(block instanceof SaplingBlock)
+                && !(block instanceof CropBlock)
+                && !(block instanceof SweetBerryBushBlock)
+                && !(block instanceof NetherWartBlock)
+                && above.getCollisionShape(level, abovePos).isEmpty();
+    }
+
+    private static boolean hasSideAttachment(ServerLevel level, BlockPos pos, BlockState currentState, BlockState nextState) {
+        BlockPos.MutableBlockPos neighborPos = CHECK_POS.get();
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (!currentState.isFaceSturdy(level, pos, side) || nextState.isFaceSturdy(level, pos, side)) {
+                continue;
+            }
+            neighborPos.setWithOffset(pos, side);
+            if (!level.isLoaded(neighborPos)) {
+                continue;
+            }
+            BlockState neighbor = level.getBlockState(neighborPos);
+            if (neighbor.isAir() || neighbor.isCollisionShapeFullBlock(level, neighborPos)) {
+                continue;
+            }
+            if (isAttachedToSide(neighbor, side)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isAttachedToSide(BlockState state, Direction side) {
+        Block block = state.getBlock();
+        if (block instanceof LadderBlock) {
+            return state.getValue(LadderBlock.FACING) == side;
+        }
+        if (block instanceof WallTorchBlock) {
+            return state.getValue(WallTorchBlock.FACING) == side;
+        }
+        if (block instanceof RedstoneWallTorchBlock) {
+            return state.getValue(RedstoneWallTorchBlock.FACING) == side;
+        }
+        if (block instanceof TripWireHookBlock) {
+            return state.getValue(TripWireHookBlock.FACING) == side;
+        }
+        if (block instanceof FaceAttachedHorizontalDirectionalBlock) {
+            return state.getValue(FaceAttachedHorizontalDirectionalBlock.FACE) == AttachFace.WALL
+                    && state.getValue(FaceAttachedHorizontalDirectionalBlock.FACING) == side;
+        }
+        return false;
     }
 
     public static boolean isPathBlock(BlockState state) {
@@ -145,6 +233,12 @@ public class PathCreationEvent {
     }
 
     private static void handleTrample(ServerLevel level, PathMemorySavedData memory, BlockPos posBelow, BlockState stateBelow, long currentTick, LivingEntity actor) {
+        BlockState pathState = determinePathState(stateBelow);
+        if (pathState == null || !PathConversionRule.isSafeRoad(pathState)
+                || !canReplaceAt(level, posBelow, stateBelow, pathState)) {
+            return;
+        }
+
         PathMemorySavedData.TrampleData progress = memory.getTrample(posBelow);
         int steps = 1;
         long firstTime = currentTick;
@@ -155,9 +249,7 @@ public class PathCreationEvent {
         }
 
         if (steps >= PathConfig.REQUIRED_PASSES.get()) {
-            BlockState pathState = determinePathState(stateBelow);
-            if (pathState != null && PathConversionRule.isSafeRoad(pathState) && canRemainAt(level, posBelow, pathState)
-                    && level.setBlockAndUpdate(posBelow, pathState)) {
+            if (level.setBlockAndUpdate(posBelow, pathState)) {
                 PathMemorySavedData.PathData path = new PathMemorySavedData.PathData(stateBelow, pathState.getBlock(), currentTick);
                 recordCreator(level, posBelow, actor, path);
                 memory.putPath(posBelow, path);
@@ -202,7 +294,7 @@ public class PathCreationEvent {
                 if (restoreState == null || restoreState.isAir()) {
                     restoreState = Blocks.DIRT.defaultBlockState();
                 }
-                if (!canRemainAt(serverLevel, pos, restoreState)) {
+                if (!canReplaceAt(serverLevel, pos, currentState, restoreState)) {
                     return false;
                 }
                 toRevert.add(new RevertEntry(pos, restoreState));

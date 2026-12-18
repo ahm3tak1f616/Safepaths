@@ -77,7 +77,7 @@ public final class PathCommands {
             if (path == null) return message("permanent", "Road without a decay record");
             if (!PathConfig.ENABLE_PATH_DECAY.get()) return message("decay_disabled", "Decay is disabled; the path record is retained");
             BlockState original = path.originalState == null || path.originalState.isAir() ? Blocks.DIRT.defaultBlockState() : path.originalState;
-            if (!PathCreationEvent.canRemainAt(level, pos, original)) return message("support", "Restoration is waiting for safe support");
+            if (!PathCreationEvent.canReplaceAt(level, pos, state, original)) return message("support", "Restoration is waiting for safe support");
             if (PathPlatform.isModLoaded("minecolonies") && !MineColoniesProtection.canDecay(level, pos, path)) {
                 return message("permission", "MineColonies permissions prevent this change");
             }
@@ -94,7 +94,7 @@ public final class PathCommands {
         if (player != null && !PathCreationEvent.canTrample(level, pos, player)) return message("permission", "MineColonies permissions prevent this change");
         BlockState target = PathCreationEvent.determinePathState(state);
         if (!PathCreationEvent.isPathable(state) || target == null) return message("unsupported", "No applicable path conversion");
-        if (!PathCreationEvent.canRemainAt(level, pos, target)) return message("support", "Conversion is waiting for safe support");
+        if (!PathCreationEvent.canReplaceAt(level, pos, state, target)) return message("support", "Conversion is waiting for safe support");
         return message("ready", "Ready to count eligible footsteps");
     }
 }

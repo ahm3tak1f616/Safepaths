@@ -22,7 +22,7 @@ async function update(path, transform) {
 }
 
 for (const [path, pattern] of [
-    ['README.md', /(<\/p>\r?\n\r?\n)([^\r\n]+)(?=\r?\n)/],
+    ['README.md', /((?:<\/p>|!\[[^\r\n]*\]\([^\r\n]+\))\r?\n\r?\n)([^\r\n]+)(?=\r?\n)/],
     ['wiki/Home.md', /(^# [^\r\n]+\r?\n\r?\n)([^\r\n]+)(?=\r?\n)/]
 ]) {
     await update(path, text => {

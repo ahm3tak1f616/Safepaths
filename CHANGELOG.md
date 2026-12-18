@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.5.2 — 2026-12-18
+
+### Fixed
+
+- Footsteps converting ground beneath rails, redstone components, torches, signs, banners, carpets, pressure plates, levers, buttons, doors, and other surface blocks that require firm ground support, preventing them from popping off as items.
+- Footsteps trampling planted saplings, crops, sweet berry bushes, nether wart, solid bushes, blocks with block-entity data (such as modded functional flowers), and MineColonies blocks above terrain (including construction tape).
+- Footsteps breaking multi-layer snow (`2+` layers) or converting submerged riverbeds and lakebeds under water, lava, seagrass, or waterlogged blocks into dry dirt paths.
+- Ledge blocks converting into non-full paths when a ladder, wall torch, redstone wall torch, tripwire hook, wall lever, or wall button is mounted on their side face.
+- Tracked custom full-block roads decaying back to original terrain underneath newly built structures or surface blocks.
+- Unconvertible blocks accumulating wasted trample progress and `/safepaths inspect` reporting them as ready for footsteps.
+- The `verifyDescriptions` build check after the README banner switched to Markdown image syntax.
+
+### Upgrade notes
+
+Existing configuration files and saved path records remain compatible. Plain ground, short grass, wildflowers, single-layer snow, and open fence gates continue to form paths as before. Back up your world before updating.
+
 ## 2.5.1 — 2026-12-08
 
 ### Added

@@ -1,10 +1,10 @@
-# Safepaths 2.5.1
+# Safepaths 2.5.2
 
 Let journeys shape the world: footsteps form paths, roads speed up travel, and unused trails return to nature. Customize your paths and pace, with optional MineColonies support for citizen-made paths that respect colony permissions.
 
 Supports **Minecraft 1.21.1 with NeoForge** and **Minecraft 1.20.1 with Forge**. Choose the download for your version and loader.
 
-**Version note:** these guides describe **2.5.1**. Its switches, sneaking and Creative options, and per-rule speed suffix are not available in older 2.0.x jars. Check your installed version and the [published releases](https://github.com/ahm3tak1f616/Safepaths/releases) before using the examples.
+**Version note:** these guides describe **2.5.2**. Its switches, sneaking and Creative options, and per-rule speed suffix are not available in older 2.0.x jars. Check your installed version and the [published releases](https://github.com/ahm3tak1f616/Safepaths/releases) before using the examples.
 
 ## New in 2.5
 
