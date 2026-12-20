@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "Reset all settings and block conversions? Changes are applied when you press Done.",
   "safepaths.gui.rule.edit": "Edit conversion",
   "safepaths.gui.rule.empty": "No conversions yet. Add one below.",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "The Roads More Travelled (TRMT) is installed. Footstep counting and path creation are handled by TRMT; Safepaths only provides road speed bonuses.",
+  "safepaths.gui.trmt.decay_notice": "The Roads More Travelled (TRMT) is installed. Path recovery and decay are handled by TRMT; Safepaths decay is disabled.",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT is active: these rules only define road speed bonuses and do not convert blocks.",
+  "safepaths.inspect.trmt_road": "Managed by TRMT (tier %s path)",
+  "safepaths.inspect.trmt_narrow": "Managed by TRMT (eroded block below path width threshold)",
+  "safepaths.inspect.trmt_buff_disabled": "Managed by TRMT; TRMT path speed buff is disabled",
+  "safepaths.inspect.trmt_safepaths_road": "Road speed only (creation and decay managed by TRMT)",
+  "safepaths.inspect.trmt_disabled": "Managed by TRMT; Safepaths creation and decay are disabled",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Master switch for road speed bonuses on both Safepaths roads and TRMT eroded paths.",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Bonus in percent for Safepaths roads (20 = +20%). TRMT tier speeds are configured in config/trmt.json.",
+  "safepaths.gui.trmt.rule_target_only": "TRMT active: blocks are not converted; speed applies to the road (target) block only. Use the same block on both sides for a permanent road.",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT active: blank uses the global bonus, 0 disables speed (including TRMT's bonus on an eroded block). Range: 0–500%.",
+  "safepaths.gui.trmt.creation_banner": "Handled by TRMT — path creation disabled",
+  "safepaths.gui.trmt.decay_banner": "Handled by TRMT — path decay disabled",
+  "safepaths.gui.trmt.speed_banner": "TRMT installed — road speeds unified",
+  "safepaths.gui.trmt.list_banner": "TRMT installed — speed only, conversions disabled"
 }

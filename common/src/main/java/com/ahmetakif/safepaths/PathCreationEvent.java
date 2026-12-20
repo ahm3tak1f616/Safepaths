@@ -1,6 +1,7 @@
 package com.ahmetakif.safepaths;
 
 import com.ahmetakif.safepaths.compat.MineColoniesProtection;
+import com.ahmetakif.safepaths.compat.TRMTCompat;
 import com.ahmetakif.safepaths.config.PathConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,8 +49,32 @@ public class PathCreationEvent {
     public static final TagKey<EntityType<?>> NO_SPEED_BOOST = TagKey.create(Registries.ENTITY_TYPE, PathPlatform.id("safepaths", "no_speed_boost"));
 
     private static final boolean MINECOLONIES_LOADED = PathPlatform.isModLoaded("minecolonies");
+    private static final boolean TRMT_LOADED = detectTrmt();
     private static final Map<Entity, BlockPos> LAST_POSITIONS = new WeakHashMap<>();
     private static final ThreadLocal<BlockPos.MutableBlockPos> CHECK_POS = ThreadLocal.withInitial(BlockPos.MutableBlockPos::new);
+
+    private static boolean detectTrmt() {
+        if (!PathPlatform.isModLoaded("trmt")) {
+            return false;
+        }
+        ClassLoader loader = PathCreationEvent.class.getClassLoader();
+        try {
+            Class.forName("milkucha.trmt.path.PathSpeedBuff", false, loader);
+            Class.forName("milkucha.trmt.path.PathDetector", false, loader);
+            Class.forName("milkucha.trmt.erosion.ErosionMapManager", false, loader);
+            return true;
+        } catch (ClassNotFoundException | LinkageError ignored) {
+            return false;
+        }
+    }
+
+    public static boolean isTrmtLoaded() {
+        return TRMT_LOADED;
+    }
+
+    static boolean isPositiveRoadBlock(ServerLevel level, BlockPos pos, BlockState state) {
+        return PathRuleCache.isPathBlock(state) && PathRuleCache.knownRoadSpeedMultiplier(level, pos, state) > 0.0;
+    }
 
     private record RevertEntry(BlockPos pos, BlockState state) {}
 
@@ -149,7 +174,18 @@ public class PathCreationEvent {
     }
 
     public static double speedMultiplier(ServerLevel level, BlockPos pos, BlockState state) {
-        return PathRuleCache.speedMultiplier(level, pos, state);
+        if (!TRMT_LOADED) {
+            return PathRuleCache.speedMultiplier(level, pos, state);
+        }
+        if (!PathConfig.ENABLE_SPEED_BOOST.get()) {
+            return 0.0;
+        }
+        boolean spRoad = PathRuleCache.isPathBlock(state);
+        double spSpeed = spRoad ? PathRuleCache.knownRoadSpeedMultiplier(level, pos, state) : 0.0;
+        if (spRoad && spSpeed == 0.0 && PathRuleCache.isSpeedOnly(state.getBlock()) && TRMTCompat.isErodedBlock(state)) {
+            return 0.0;
+        }
+        return Math.max(spSpeed, TRMTCompat.inspectAt(level, pos, state, (p, s) -> isPositiveRoadBlock(level, p, s)).speed());
     }
 
     private static boolean canCreatePath(LivingEntity livingEntity) {
@@ -188,6 +224,15 @@ public class PathCreationEvent {
         long currentTick = level.getGameTime();
 
         PathSpeedTracker.sync(livingEntity, serverLevel, posBelow, stateBelow, currentTick);
+        if (TRMT_LOADED) {
+            if (!(livingEntity instanceof Player) && canCreatePath(livingEntity)) {
+                TRMTCompat.stepEntity(livingEntity, serverLevel,
+                        PathPlatform.hasMobEffect(livingEntity, PathPlatform.TRMT_LIGHTNESS_ID),
+                        PathPlatform.shortGrassBlock(),
+                        pos -> canTrample(serverLevel, pos, livingEntity));
+            }
+            return;
+        }
 
         if (!canCreatePath(livingEntity) || !livingEntity.onGround()
                 || (livingEntity instanceof Player player && player.getAbilities().flying)) {
@@ -261,6 +306,10 @@ public class PathCreationEvent {
     }
 
     public static void tickLevel(ServerLevel serverLevel) {
+        if (TRMT_LOADED) {
+            PathSpeedTracker.reconcilePlayers(serverLevel);
+            return;
+        }
         long currentTick = serverLevel.getGameTime();
         if (currentTick % 20 != 0) {
             return;
@@ -310,7 +359,10 @@ public class PathCreationEvent {
     }
 
     public static void clearPositions(ServerLevel level, Iterable<BlockPos> positions) {
-        PathMemorySavedData memory = PathMemorySavedData.get(level);
+        PathMemorySavedData memory = TRMT_LOADED ? PathMemorySavedData.getIfPresent(level) : PathMemorySavedData.get(level);
+        if (memory == null) {
+            return;
+        }
         for (BlockPos pos : positions) {
             memory.clearAt(pos);
         }
@@ -320,7 +372,10 @@ public class PathCreationEvent {
         if (resolver == null || !resolver.resolve()) {
             return;
         }
-        PathMemorySavedData memory = PathMemorySavedData.get(level);
+        PathMemorySavedData memory = TRMT_LOADED ? PathMemorySavedData.getIfPresent(level) : PathMemorySavedData.get(level);
+        if (memory == null) {
+            return;
+        }
         memory.clearAt(pistonPos);
         memory.clearAt(pistonPos.relative(direction));
         Direction movement = extending ? direction : direction.getOpposite();

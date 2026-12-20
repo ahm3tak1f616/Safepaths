@@ -32,6 +32,13 @@ versionRange="[0,)"
 ordering="NONE"
 side="BOTH"
 
+[[dependencies.safepaths]]
+modId="trmt"
+mandatory=false
+versionRange="[0.6-0,)"
+ordering="NONE"
+side="BOTH"
+
 [custom]
 [custom.mc-publish]
 modrinth = "ec6ewft2"

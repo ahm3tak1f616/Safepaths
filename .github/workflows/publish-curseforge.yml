@@ -55,3 +55,4 @@ jobs:
           java: ${{ matrix.java }}
           dependencies: |
             minecolonies(optional){modrinth:sSr0QEGx}{curseforge:245506}
+            the-roads-more-travelled(optional){modrinth:74oZhrEe}{curseforge:1512955}

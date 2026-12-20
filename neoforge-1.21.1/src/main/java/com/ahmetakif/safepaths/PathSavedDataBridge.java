@@ -12,6 +12,10 @@ public abstract class PathSavedDataBridge extends SavedData {
         return level.getDataStorage().computeIfAbsent(FACTORY, "safepaths_memory");
     }
 
+    public static PathMemorySavedData getIfPresent(ServerLevel level) {
+        return level.getDataStorage().get(FACTORY, "safepaths_memory");
+    }
+
     public static PathMemorySavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         return PathMemorySavedData.readMemory(tag);
     }

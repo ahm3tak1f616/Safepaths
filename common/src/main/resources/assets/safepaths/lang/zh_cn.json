@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "重置所有设置和方块转换？按“完成”后应用更改。",
   "safepaths.gui.rule.edit": "编辑转换",
   "safepaths.gui.rule.empty": "暂无转换规则。请在下方添加。",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "已安装 The Roads More Travelled (TRMT)。步数统计与路径生成由 TRMT 管理；Safepaths 仅提供道路速度加成。",
+  "safepaths.gui.trmt.decay_notice": "已安装 The Roads More Travelled (TRMT)。路径恢复与消退由 TRMT 管理；Safepaths 的消退已禁用。",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT 已启用：这些规则仅定义道路速度加成，不会转换方块。",
+  "safepaths.inspect.trmt_road": "由 TRMT 管理（%s 级道路）",
+  "safepaths.inspect.trmt_narrow": "由 TRMT 管理（侵蚀方块未达到道路宽度阈值）",
+  "safepaths.inspect.trmt_buff_disabled": "由 TRMT 管理；TRMT 道路速度加成已禁用",
+  "safepaths.inspect.trmt_safepaths_road": "仅速度加成（生成与消退由 TRMT 管理）",
+  "safepaths.inspect.trmt_disabled": "由 TRMT 管理；Safepaths 生成与消退已禁用",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Safepaths 道路与 TRMT 侵蚀道路的速度加成总开关。",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Safepaths 道路的百分比加成（20 = +20%）。TRMT 分级速度请在 config/trmt.json 中配置。",
+  "safepaths.gui.trmt.rule_target_only": "TRMT 已启用：不会转换方块，速度仅对目标（道路）方块生效。永久道路请在两侧选择相同方块。",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT 已启用：留空使用全局加成，填 0 禁用速度（包括 TRMT 加成）。范围：0–500%。",
+  "safepaths.gui.trmt.creation_banner": "由 TRMT 管理 — 路径生成已禁用",
+  "safepaths.gui.trmt.decay_banner": "由 TRMT 管理 — 路径消退已禁用",
+  "safepaths.gui.trmt.speed_banner": "已安装 TRMT — 道路速度已统一",
+  "safepaths.gui.trmt.list_banner": "已安装 TRMT — 仅速度加成，转换已禁用"
 }

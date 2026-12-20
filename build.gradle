@@ -28,6 +28,7 @@ targets.each { name, target ->
                 def windows = System.getProperty('os.name').toLowerCase().contains('windows')
                 def arguments = [childTask, '--console=plain', '--max-workers=2']
                 if (providers.gradleProperty('withoutMineColonies').isPresent()) arguments.add('-PwithoutMineColonies')
+                if (providers.gradleProperty('withTrmt').isPresent()) arguments.add('-PwithTrmt')
                 if (providers.gradleProperty('modLogLevel').isPresent()) arguments.add("-PmodLogLevel=${providers.gradleProperty('modLogLevel').get()}")
                 arguments.add("--warning-mode=${gradle.startParameter.warningMode.name().toLowerCase(Locale.ROOT)}")
                 if (gradle.startParameter.offline) arguments.add('--offline')
@@ -117,11 +118,13 @@ tasks.register('verifyJars') {
                         "data/safepaths/tags/${neo ? 'entity_type' : 'entity_types'}/path_creators.json",
                         "data/safepaths/tags/${neo ? 'entity_type' : 'entity_types'}/path_blocked.json",
                         "data/safepaths/tags/${neo ? 'entity_type' : 'entity_types'}/no_speed_boost.json",
+                        "data/minecolonies/tags/${neo ? 'block' : 'blocks'}/pathblocks.json",
                         'icon.png',
                         'com/ahmetakif/safepaths/PathCreationEvent.class',
                         'com/ahmetakif/safepaths/PathMemorySavedData.class',
                         'com/ahmetakif/safepaths/PathEvents.class',
-                        'com/ahmetakif/safepaths/compat/MineColoniesProtection.class'
+                        'com/ahmetakif/safepaths/compat/MineColoniesProtection.class',
+                        'com/ahmetakif/safepaths/compat/TRMTCompat.class'
                 ]
                 ['de_de', 'en_us', 'es_es', 'fr_fr', 'ja_jp', 'pt_br', 'ru_ru', 'tr_tr', 'zh_cn'].each {
                     required.add("assets/safepaths/lang/${it}.json")

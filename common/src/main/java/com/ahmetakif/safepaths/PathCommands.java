@@ -1,6 +1,7 @@
 package com.ahmetakif.safepaths;
 
 import com.ahmetakif.safepaths.compat.MineColoniesProtection;
+import com.ahmetakif.safepaths.compat.TRMTCompat;
 import com.ahmetakif.safepaths.config.PathConfig;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
@@ -47,6 +48,13 @@ public final class PathCommands {
             return 0;
         }
         BlockState state = level.getBlockState(pos);
+        MutableComponent result = message("header", "Safepaths at %s, %s, %s — %s", pos.getX(), pos.getY(), pos.getZ(), BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+        if (PathCreationEvent.isTrmtLoaded()) {
+            result.append("\n").append(message("status", "Status: %s", trmtStatus(level, pos, state)));
+            result.append("\n").append(message("speed", "Road speed bonus: %s%%", String.format(Locale.ROOT, "%.2f", PathCreationEvent.speedMultiplier(level, pos, state) * 100)));
+            source.sendSuccess(() -> result, false);
+            return 1;
+        }
         PathMemorySavedData memory = PathMemorySavedData.get(level);
         PathMemorySavedData.PathData path = memory.getPath(pos);
         if (path != null && !state.is(path.targetPathBlock)) path = null;
@@ -55,7 +63,6 @@ public final class PathCommands {
         boolean activeProgress = progress != null && now - progress.firstTime <= PathConfig.CONSTRUCTION_TIME.get();
         int passes = activeProgress ? progress.count : 0;
         long window = activeProgress ? Math.max(0, PathConfig.CONSTRUCTION_TIME.get() - (now - progress.firstTime)) : PathConfig.CONSTRUCTION_TIME.get();
-        MutableComponent result = message("header", "Safepaths at %s, %s, %s — %s", pos.getX(), pos.getY(), pos.getZ(), BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
         result.append("\n").append(message("status", "Status: %s", status(level, pos, state, path, source.getEntity() instanceof Player player ? player : null)));
         result.append("\n").append(message("progress", "Passes: %s/%s · construction window: %s s", passes, PathConfig.REQUIRED_PASSES.get(), window / 20));
         BlockState target = PathCreationEvent.determinePathState(state);
@@ -70,6 +77,23 @@ public final class PathCommands {
         }
         source.sendSuccess(() -> result, false);
         return 1;
+    }
+
+    private static Component trmtStatus(ServerLevel level, BlockPos pos, BlockState state) {
+        if (TRMTCompat.isErodedBlock(state)) {
+            TRMTCompat.InspectResult info = TRMTCompat.inspectAt(level, pos, state, (p, s) -> PathCreationEvent.isPositiveRoadBlock(level, p, s));
+            if (!info.enabled()) {
+                return message("trmt_buff_disabled", "Managed by TRMT; TRMT path speed buff is disabled");
+            }
+            if (info.tier() > 0) {
+                return message("trmt_road", "Managed by TRMT (tier %s path)", info.tier());
+            }
+            return message("trmt_narrow", "Managed by TRMT (eroded block below path width threshold)");
+        }
+        if (PathCreationEvent.isPathBlock(state)) {
+            return message("trmt_safepaths_road", "Road speed only (creation and decay managed by TRMT)");
+        }
+        return message("trmt_disabled", "Managed by TRMT; Safepaths creation and decay are disabled");
     }
 
     private static Component status(ServerLevel level, BlockPos pos, BlockState state, PathMemorySavedData.PathData path, Player player) {

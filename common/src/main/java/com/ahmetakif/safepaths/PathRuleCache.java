@@ -172,7 +172,7 @@ final class PathRuleCache {
         Snapshot s = current();
         Block block = state.getBlock();
         PathConversionRule rule = s.roadRules.get(block);
-        if (!s.speedOnlyBlocks.contains(block) && s.targetBlocks.contains(block)) {
+        if (!PathCreationEvent.isTrmtLoaded() && !s.speedOnlyBlocks.contains(block) && s.targetBlocks.contains(block)) {
             PathMemorySavedData.PathData path = PathMemorySavedData.get(level).getPath(pos);
             if (path != null && path.originalState != null && state.is(path.targetPathBlock)) {
                 Block originalBlock = path.originalState.getBlock();

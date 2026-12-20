@@ -24,6 +24,15 @@ final class PathWidgets {
         g.fill(x + 1, y + 1, x + size - 1, y + size - 1, 0xFF8B8B8B);
     }
 
+    static void notice(GuiGraphics g, int x, int y, int width, Component text) {
+        var font = Minecraft.getInstance().font;
+        g.fill(x, y, x + width, y + 13, 0xFFAFAFAF);
+        g.fill(x, y, x + width, y + 1, 0xFF8B8B8B);
+        g.fill(x, y + 12, x + width, y + 13, 0xFFDCDCDC);
+        String line = font.plainSubstrByWidth(text.getString(), Math.max(0, width - 8));
+        g.drawString(font, line, x + (width - font.width(line)) / 2, y + 3, 0x4A4A4A, false);
+    }
+
     static final class BlockButton extends Button {
         private ItemStack stack = ItemStack.EMPTY;
         private boolean selected;
@@ -55,9 +64,10 @@ final class PathWidgets {
         private final String targetName;
         private final String speed;
         private final boolean warning;
+        private final boolean sourceMuted;
 
         RuleButton(int x, int y, int width, ItemStack source, ItemStack target, String sourceName,
-                   String targetName, String speed, boolean warning, OnPress action) {
+                   String targetName, String speed, boolean warning, boolean sourceMuted, OnPress action) {
             super(x, y, width, 32, Component.literal(sourceName + " → " + targetName + ", " + speed), action, DEFAULT_NARRATION);
             this.source = source;
             this.target = target;
@@ -65,6 +75,7 @@ final class PathWidgets {
             this.targetName = targetName;
             this.speed = speed;
             this.warning = warning;
+            this.sourceMuted = sourceMuted;
         }
 
         @Override
@@ -76,9 +87,10 @@ final class PathWidgets {
             slot(g, x + 4, y + 5, 22);
             slot(g, x + half + 20, y + 5, 22);
             g.renderFakeItem(source, x + 7, y + 8);
+            if (sourceMuted) g.fill(x + 5, y + 6, x + 25, y + 26, 0x88777777);
             g.renderFakeItem(target, x + half + 23, y + 8);
-            g.drawString(font, font.plainSubstrByWidth(sourceName, half - 34), x + 31, y + 7, 0x303030, false);
-            g.drawString(font, "→", x + half + 3, y + 11, 0x404040, false);
+            g.drawString(font, font.plainSubstrByWidth(sourceName, half - 34), x + 31, y + 7, sourceMuted ? 0x787878 : 0x303030, false);
+            g.drawString(font, "→", x + half + 3, y + 11, sourceMuted ? 0x787878 : 0x404040, false);
             g.drawString(font, font.plainSubstrByWidth(targetName, half - 38), x + half + 47, y + 5, 0x303030, false);
             g.drawString(font, font.plainSubstrByWidth(speed, half - 38), x + half + 47, y + 18, warning ? 0x884400 : 0x555555, false);
         }

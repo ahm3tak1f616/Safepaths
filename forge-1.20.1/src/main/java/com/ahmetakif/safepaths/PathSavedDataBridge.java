@@ -10,6 +10,10 @@ public abstract class PathSavedDataBridge extends SavedData {
                 PathSavedDataBridge::load, PathMemorySavedData::new, "safepaths_memory");
     }
 
+    public static PathMemorySavedData getIfPresent(ServerLevel level) {
+        return level.getDataStorage().get(PathSavedDataBridge::load, "safepaths_memory");
+    }
+
     public static PathMemorySavedData load(CompoundTag tag) {
         return PathMemorySavedData.readMemory(tag);
     }

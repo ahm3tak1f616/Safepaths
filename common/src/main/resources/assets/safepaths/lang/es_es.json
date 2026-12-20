@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "¿Restablecer todos los ajustes y conversiones de bloques? Los cambios se aplicarán al pulsar Listo.",
   "safepaths.gui.rule.edit": "Editar conversión",
   "safepaths.gui.rule.empty": "Sin conversiones. Añade una abajo.",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "The Roads More Travelled (TRMT) está instalado. El conteo de pasos y la creación de caminos los gestiona TRMT; Safepaths solo aporta bonos de velocidad en caminos.",
+  "safepaths.gui.trmt.decay_notice": "The Roads More Travelled (TRMT) está instalado. La recuperación y el desgaste los gestiona TRMT; el desgaste de Safepaths está desactivado.",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT está activo: estas reglas solo definen bonos de velocidad y no convierten bloques.",
+  "safepaths.inspect.trmt_road": "Gestionado por TRMT (camino de nivel %s)",
+  "safepaths.inspect.trmt_narrow": "Gestionado por TRMT (bloque erosionado bajo el umbral de ancho)",
+  "safepaths.inspect.trmt_buff_disabled": "Gestionado por TRMT; el bono de velocidad de TRMT está desactivado",
+  "safepaths.inspect.trmt_safepaths_road": "Solo velocidad (creación y desgaste gestionados por TRMT)",
+  "safepaths.inspect.trmt_disabled": "Gestionado por TRMT; creación y desgaste de Safepaths desactivados",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Interruptor principal de velocidad para caminos de Safepaths y caminos erosionados de TRMT.",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Bono en porcentaje para caminos de Safepaths (20 = +20%). Los niveles de TRMT se configuran en config/trmt.json.",
+  "safepaths.gui.trmt.rule_target_only": "TRMT activo: no convierte bloques; la velocidad solo aplica al bloque destino. Usa el mismo bloque para caminos permanentes.",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT activo: vacío usa el bono global, 0 desactiva la velocidad (incluido el bono TRMT). Rango: 0–500%.",
+  "safepaths.gui.trmt.creation_banner": "Gestionado por TRMT — creación desactivada",
+  "safepaths.gui.trmt.decay_banner": "Gestionado por TRMT — desgaste desactivado",
+  "safepaths.gui.trmt.speed_banner": "TRMT instalado — velocidad unificada",
+  "safepaths.gui.trmt.list_banner": "TRMT instalado — solo velocidad, sin conversión"
 }

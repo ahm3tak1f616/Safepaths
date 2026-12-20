@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "Сбросить все настройки и правила преобразования? Изменения вступят в силу после нажатия «Готово».",
   "safepaths.gui.rule.edit": "Изменить правило",
   "safepaths.gui.rule.empty": "Нет правил преобразования. Добавьте ниже.",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "Установлен The Roads More Travelled (TRMT). Подсчёт шагов и создание троп выполняет TRMT; Safepaths даёт только бонус скорости на дорогах.",
+  "safepaths.gui.trmt.decay_notice": "Установлен The Roads More Travelled (TRMT). Восстановление и разрушение троп выполняет TRMT; затухание Safepaths отключено.",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT активен: эти правила задают только бонус скорости и не преобразуют блоки.",
+  "safepaths.inspect.trmt_road": "Управляется TRMT (дорога уровня %s)",
+  "safepaths.inspect.trmt_narrow": "Управляется TRMT (эродированный блок ниже порога ширины)",
+  "safepaths.inspect.trmt_buff_disabled": "Управляется TRMT; бонус скорости TRMT отключён",
+  "safepaths.inspect.trmt_safepaths_road": "Только скорость (создание и восстановление управляются TRMT)",
+  "safepaths.inspect.trmt_disabled": "Управляется TRMT; создание и затухание Safepaths отключены",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Общий переключатель бонуса скорости для дорог Safepaths и эродированных троп TRMT.",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Бонус в процентах для дорог Safepaths (20 = +20%). Уровни TRMT настраиваются в config/trmt.json.",
+  "safepaths.gui.trmt.rule_target_only": "TRMT активен: блоки не преобразуются; скорость применяется только к целевому блоку. Для постоянной дороги укажите один блок с обеих сторон.",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT активен: пусто — общий бонус, 0 — отключить скорость (включая бонус TRMT). Диапазон: 0–500%.",
+  "safepaths.gui.trmt.creation_banner": "Управляется TRMT — создание отключено",
+  "safepaths.gui.trmt.decay_banner": "Управляется TRMT — затухание отключено",
+  "safepaths.gui.trmt.speed_banner": "TRMT установлен — скорости объединены",
+  "safepaths.gui.trmt.list_banner": "TRMT установлен — только скорость, без замены"
 }

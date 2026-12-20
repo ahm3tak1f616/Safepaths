@@ -35,11 +35,10 @@ MineColonies citizens can form paths as they travel. Colony permissions apply, a
 </tr>
 </table>
 
-## New in 2.5
+## New in 3.0
 
-*   **Make each route your own:** speed bonuses per conversion, separate creation and decay controls, and optional protection while sneaking or in Creative mode.
-*   **Choose blocks visually:** compact settings tabs, source-to-road previews, and a searchable inventory-style block picker.
-*   **Keep changes together:** the main **Done** saves settings and conversions; **Cancel** discards the whole draft.
+*   **Optional TRMT compatibility:** Supports **The Roads More Travelled 0.6+** on Forge 1.20.1 and NeoForge 1.21.1. TRMT handles erosion and recovery while Safepaths bridges `#safepaths:path_creators` (including MineColonies citizens) to TRMT erosion with permission checks, unifies non-stacking road speed bonuses across all living entities, and adds mixed-road width detection and safety checks.
+*   **MineColonies path preference:** Adds `#safepaths:is_path` and deeply eroded TRMT blocks to `#minecolonies:pathblocks` so citizens prefer established paths.
 
 ## Install
 
@@ -51,16 +50,16 @@ Choose the jar that matches **both** your Minecraft version and loader:
 | <strong>1.20.1</strong> | Forge 47.3.0+      | 17   | <code>-1.20.1-forge.jar</code>    | Available |
 
 1.  Install **NeoForge 21.1.235+** (Minecraft **1.21.1**) or **Forge 47.3.0+** (Minecraft **1.20.1**).
-2.  Drop the matching JAR (e.g., `safepaths-2.5.2-1.21.1-neoforge.jar` or `safepaths-2.5.2-1.20.1-forge.jar`) into your instance's `mods/` folder.
+2.  Drop the matching JAR (e.g., `safepaths-3.0.0-1.21.1-neoforge.jar` or `safepaths-3.0.0-1.20.1-forge.jar`) into your instance's `mods/` folder.
 3.  Launch the game and walk a short route back and forth to try it.
 
 **Playing on a server?** Install Safepaths on the server. Clients do not need it to use the paths or speed bonus. Settings are controlled by the server owner.
 
-**Updating to 2.5.2?** Back up your world and replace the previous Safepaths jar. Keep only one installed version. Existing configs and path records remain supported; conversion entries without `@ speed` keep using the global bonus.
+**Updating to 3.0.0?** Back up your world and replace the previous Safepaths jar. Keep only one installed version. Existing configs and path records remain supported; if you install TRMT 0.6+, Safepaths automatically hands terrain erosion over to TRMT.
 
 ## Settings
 
-Open **Mods → Safepaths → Config**. Choose **Creation**, **Decay**, or **Speed**, then open **Block Conversions…** to edit your ground and road choices.
+Open **Mods → Safepaths → Config**. Choose **Creation**, **Decay**, or **Speed**, then open **Block Conversions…** to edit your ground and road choices. When TRMT is installed, Creation and Decay controls appear greyed out with a TRMT notice while Speed and Block Conversions remain active.
 
 *   **Your roads, your pace:** Enter `12.5` or `12,5` for a +12.5% bonus. Leave a rule's speed empty to use the global bonus, or enter `0` for no bonus. Time values show their tick unit beside the field.
 *   **Permanent roads:** Choose the same block for source and road. Gravel already works this way by default. Missing-mod rules stay in your list as inactive entries.
@@ -75,6 +74,7 @@ Safepaths works on its own. These integrations are optional:
 | Mod                                       | Status   | Notes                                                  |
 | ----------------------------------------- | -------- | ------------------------------------------------------ |
 | <strong>MineColonies</strong>             | Optional | Citizen-made paths and colony permission checks.       |
+| <strong>The Roads More Travelled</strong> | Optional | TRMT 0.6+ owns erosion/recovery; Safepaths unifies speed. |
 | <strong>Oh The Biomes We've Gone</strong> | Optional | Default conversions for selected lush and sandy soils. |
 | <strong>Biomes O' Plenty</strong>         | Optional | Default conversion for origin grass.                   |
 | <strong>Regions Unexplored</strong>       | Optional | Default conversions for peat, silt, and chalk soils.   |
@@ -115,8 +115,8 @@ The first build downloads Minecraft and the development dependencies. `build` co
 
 ```text
 build/libs/
-├── safepaths-2.5.2-1.20.1-forge.jar
-└── safepaths-2.5.2-1.21.1-neoforge.jar
+├── safepaths-3.0.0-1.20.1-forge.jar
+└── safepaths-3.0.0-1.21.1-neoforge.jar
 ```
 
 Use these jars in Minecraft. An edition's `-sources.jar` or `-javadoc.jar` is a developer artifact, not an installable mod.
@@ -136,6 +136,9 @@ Run from the repository root. On Linux and macOS, replace `.\gradlew.bat` with `
 
 # Test both editions without the optional MineColonies runtime
 .\gradlew.bat test -PwithoutMineColonies --console=plain
+
+# Test both editions with the optional TRMT 0.6 runtime
+.\gradlew.bat test -PwithTrmt --console=plain
 
 # Show detailed Gradle deprecation warnings
 .\gradlew.bat build --warning-mode=all --console=plain

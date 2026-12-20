@@ -46,14 +46,24 @@ public final class PathEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (event.getLevel() instanceof ServerLevel serverLevel) {
-            PathMemorySavedData.get(serverLevel).clearAt(event.getPos());
+            PathMemorySavedData memory = PathCreationEvent.isTrmtLoaded()
+                    ? PathMemorySavedData.getIfPresent(serverLevel)
+                    : PathMemorySavedData.get(serverLevel);
+            if (memory != null) {
+                memory.clearAt(event.getPos());
+            }
         }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.getLevel() instanceof ServerLevel level) {
-            PathMemorySavedData memory = PathMemorySavedData.get(level);
+            PathMemorySavedData memory = PathCreationEvent.isTrmtLoaded()
+                    ? PathMemorySavedData.getIfPresent(level)
+                    : PathMemorySavedData.get(level);
+            if (memory == null) {
+                return;
+            }
             if (event instanceof BlockEvent.EntityMultiPlaceEvent multiple) {
                 multiple.getReplacedBlockSnapshots().forEach(snapshot -> memory.clearAt(snapshot.getPos()));
             } else {

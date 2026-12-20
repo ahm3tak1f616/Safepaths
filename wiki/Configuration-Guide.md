@@ -4,7 +4,7 @@ Safepaths uses `config/safepaths-common.toml`. In singleplayer, use **Mods → S
 
 ## Version scope
 
-**This reference describes Safepaths 2.5.2.** Check the version installed in the Mods list or server log before copying settings. The separate creation/decay switches, sneaking option, and `@ speed` rule suffix require 2.5.0+, and `creativePlayersCreatePaths` requires 2.5.1+; older 2.0.x releases do not provide them. A newer wiki page does not mean an older installed jar has these features. Check the [release list](https://github.com/ahm3tak1f616/Safepaths/releases) for the files actually published.
+**This reference describes Safepaths 3.0.0.** Check the version installed in the Mods list or server log before copying settings. Optional TRMT 0.6+ compatibility requires 3.0.0+, the separate creation/decay switches, sneaking option, and `@ speed` rule suffix require 2.5.0+, and `creativePlayersCreatePaths` requires 2.5.1+; older 2.0.x releases do not provide them. A newer wiki page does not mean an older installed jar has these features. Check the [release list](https://github.com/ahm3tak1f616/Safepaths/releases) for the files actually published.
 
 ## Settings
 
@@ -134,6 +134,15 @@ speedMultiplier = 0.25
 ```
 
 This needs eight passes within half a Minecraft day, preserves new ground under sneaking players, and restores unused tracked paths after two days. Rules without a speed override receive +25%. Settings not shown retain their configured values.
+
+## When TRMT is installed
+
+`config/safepaths-common.toml` keeps the same 10 keys—no TRMT-specific keys are added. When **The Roads More Travelled 0.6+** is detected:
+
+- The 7 Creation and Decay keys (`enablePathCreation`, `sneakPreventsPathCreation`, `creativePlayersCreatePaths`, `requiredPasses`, `constructionTime`, `enablePathDecay`, and `decayTime`) are ignored and appear greyed out in the Config GUI while keeping their saved values.
+- `enableSpeedBoost` acts as the master switch for both Safepaths roads and TRMT eroded paths.
+- `speedMultiplier` applies to Safepaths roads; TRMT's 3-tier speeds are configured in `config/trmt.json`.
+- `customConversions` entries do not convert blocks; they only define road speed bonuses for target blocks (or permanent roads via self-mapping). An explicit `@ 0` self-mapping on an eroded block suppresses its TRMT bonus.
 
 ## Saving and updating
 

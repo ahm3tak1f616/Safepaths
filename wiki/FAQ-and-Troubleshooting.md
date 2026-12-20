@@ -54,6 +54,14 @@ It depends on entity counts and the number of tracked blocks. Decay runs once pe
 
 Operators can use the [inspect command](Inspect-Command) to check disabled features, construction progress, the chosen bonus, and restoration status before reporting a problem.
 
+## Why are Creation and Decay controls greyed out?
+
+When **The Roads More Travelled (TRMT) 0.6+** is installed, TRMT manages path erosion and recovery, so Safepaths disables its Creation and Decay controls in the GUI and ignores those keys while keeping their saved values intact. The Speed tab and Block Conversions (as speed-only rules) remain active.
+
+## How do I safely remove TRMT from a world?
+
+Run `/trmt convert-to-vanilla confirm` before removing TRMT, or Minecraft will replace `trmt:eroded_*` blocks with air. Removing Safepaths leaves TRMT worlds untouched.
+
 ## Report a problem
 
 Use [GitHub Issues](https://github.com/ahm3tak1f616/Safepaths/issues). Include your Safepaths, Minecraft, and loader versions; relevant mods; reproduction steps; and `latest.log` or a crash report when available.

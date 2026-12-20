@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "Réinitialiser tous les paramètres et conversions de blocs ? Les modifications seront appliquées en cliquant sur Terminé.",
   "safepaths.gui.rule.edit": "Modifier la conversion",
   "safepaths.gui.rule.empty": "Aucune conversion. Ajoutez-en une ci-dessous.",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "The Roads More Travelled (TRMT) est installé. Le comptage des pas et la création des chemins sont gérés par TRMT ; Safepaths fournit uniquement les bonus de vitesse.",
+  "safepaths.gui.trmt.decay_notice": "The Roads More Travelled (TRMT) est installé. La récupération et la dégradation sont gérées par TRMT ; la dégradation de Safepaths est désactivée.",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT est actif : ces règles définissent uniquement les bonus de vitesse et ne convertissent pas les blocs.",
+  "safepaths.inspect.trmt_road": "Géré par TRMT (chemin de niveau %s)",
+  "safepaths.inspect.trmt_narrow": "Géré par TRMT (bloc érodé sous le seuil de largeur)",
+  "safepaths.inspect.trmt_buff_disabled": "Géré par TRMT ; le bonus de vitesse TRMT est désactivé",
+  "safepaths.inspect.trmt_safepaths_road": "Vitesse uniquement (création et dégradation gérées par TRMT)",
+  "safepaths.inspect.trmt_disabled": "Géré par TRMT ; création et dégradation de Safepaths désactivées",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Interrupteur principal de vitesse pour les routes Safepaths et les chemins érodés TRMT.",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Bonus en pourcentage pour les routes Safepaths (20 = +20 %). Les paliers TRMT se règlent dans config/trmt.json.",
+  "safepaths.gui.trmt.rule_target_only": "TRMT actif : aucune conversion de bloc ; la vitesse s'applique uniquement au bloc cible. Utilisez le même bloc pour une route permanente.",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT actif : vide utilise le bonus global, 0 désactive la vitesse (y compris le bonus TRMT). Plage : 0–500 %.",
+  "safepaths.gui.trmt.creation_banner": "Géré par TRMT — création désactivée",
+  "safepaths.gui.trmt.decay_banner": "Géré par TRMT — dégradation désactivée",
+  "safepaths.gui.trmt.speed_banner": "TRMT installé — vitesses unifiées",
+  "safepaths.gui.trmt.list_banner": "TRMT installé — vitesse seule, sans conversion"
 }

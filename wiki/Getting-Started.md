@@ -1,6 +1,6 @@
 # Getting started
 
-These instructions cover **Safepaths 2.5.2** on both supported editions.
+These instructions cover **Safepaths 3.0.0** on both supported editions.
 
 Check the version installed in your Mods list or server log. Settings added in 2.5.x and per-rule speed overrides are not provided by older 2.0.x jars; use the [configuration version note](Configuration-Guide#version-scope) when following examples.
 
@@ -15,7 +15,7 @@ Check the version installed in your Mods list or server log. Settings added in 2
 2. Download the matching Safepaths jar from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/safepaths) or [Modrinth](https://modrinth.com/mod/safepaths).
 3. Put the jar in your instance's `mods` folder and start the game.
 
-MineColonies and biome mods are optional. Their versions must match your Minecraft version and loader.
+MineColonies, **The Roads More Travelled (TRMT) 0.6+**, and biome mods are optional. Their versions must match your Minecraft version and loader.
 
 On a dedicated server, install Safepaths in the server's `mods` folder. The server controls path creation, speed, and decay; clients do not need Safepaths installed. A client installation provides the configuration menu for singleplayer; it cannot edit a remote server's settings.
 
@@ -35,6 +35,6 @@ The settings tabs control creation, decay, and speed separately. Use **Block Con
 
 Operators can use [`/safepaths inspect`](Inspect-Command) to diagnose path progress, speed, and restoration.
 
-## Update to 2.5.2
+## Update to 3.0.0
 
-Back up your world, replace the old Safepaths jar with the matching new one, and restart. Existing configuration and path records remain readable. New switches use their defaults; older conversions without a speed override keep inheriting the global bonus. GUI speed fields use percentages (enter `12.5` for +12.5%); TOML stores fractions (`0.125`). The safety fixes prevent new holes from unsupported falling terrain; they do not repair missing blocks from older versions.
+Back up your world, replace the old Safepaths jar with the matching new one, and restart. Existing configuration files and path records remain readable with no new TOML keys. Installing TRMT 0.6+ automatically activates TRMT compatibility mode; if you later remove TRMT from a world, run `/trmt convert-to-vanilla confirm` first so eroded blocks do not turn into air. GUI speed fields use percentages (enter `12.5` for +12.5%); TOML stores fractions (`0.125`). The safety fixes prevent new holes from unsupported falling terrain; they do not repair missing blocks from older versions.

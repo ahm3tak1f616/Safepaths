@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "すべての設定とブロック変換を初期化しますか？「完了」を押すと適用されます。",
   "safepaths.gui.rule.edit": "変換を編集",
   "safepaths.gui.rule.empty": "変換ルールがありません。下から追加してください。",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "The Roads More Travelled (TRMT) が導入されています。歩数カウントと道生成は TRMT が管理し、Safepaths は速度ボーナスのみを提供します。",
+  "safepaths.gui.trmt.decay_notice": "The Roads More Travelled (TRMT) が導入されています。道の回復と劣化は TRMT が管理し、Safepaths の劣化は無効化されています。",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT が有効です：これらのルールはブロックを変換せず、速度ボーナスのみを定義します。",
+  "safepaths.inspect.trmt_road": "TRMT 管理（ティア %s の道）",
+  "safepaths.inspect.trmt_narrow": "TRMT 管理（道幅しきい値未満の侵食ブロック）",
+  "safepaths.inspect.trmt_buff_disabled": "TRMT 管理（TRMT の道速度ボーナスは無効）",
+  "safepaths.inspect.trmt_safepaths_road": "速度のみ（生成と劣化は TRMT が管理）",
+  "safepaths.inspect.trmt_disabled": "TRMT 管理（Safepaths の生成と劣化は無効）",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Safepaths の道と TRMT の侵食された道の両方に対する速度ボーナスのマスタースイッチ。",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Safepaths の道のボーナス（20 = +20%）。TRMT のティア速度は config/trmt.json で設定します。",
+  "safepaths.gui.trmt.rule_target_only": "TRMT 有効：ブロックは変換されず、速度は対象（道路）ブロックのみに適用されます。恒久的な道には両側に同じブロックを指定してください。",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT 有効：空欄は全体ボーナス、0 は速度無効（TRMT ボーナス含む）。範囲：0–500%。",
+  "safepaths.gui.trmt.creation_banner": "TRMT が管理 — 道生成は無効",
+  "safepaths.gui.trmt.decay_banner": "TRMT が管理 — 道の劣化は無効",
+  "safepaths.gui.trmt.speed_banner": "TRMT 導入済み — 道路速度を統合",
+  "safepaths.gui.trmt.list_banner": "TRMT 導入済み — 速度のみ・変換は無効"
 }

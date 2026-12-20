@@ -80,5 +80,21 @@
   "safepaths.gui.settings.reset_message": "Alle Einstellungen und Blockumwandlungen zurücksetzen? Änderungen werden angewendet, wenn du auf Fertig drückst.",
   "safepaths.gui.rule.edit": "Umwandlung bearbeiten",
   "safepaths.gui.rule.empty": "Keine Umwandlungen. Unten eine hinzufügen.",
-  "safepaths.gui.rule.bonus": "+%s%%"
+  "safepaths.gui.rule.bonus": "+%s%%",
+  "safepaths.gui.trmt.creation_notice": "The Roads More Travelled (TRMT) ist installiert. Schrittzählung und Wegerstellung werden von TRMT übernommen; Safepaths liefert nur Geschwindigkeitsboni auf Straßen.",
+  "safepaths.gui.trmt.decay_notice": "The Roads More Travelled (TRMT) ist installiert. Erholung und Verfall von Wegen werden von TRMT übernommen; der Safepaths-Verfall ist deaktiviert.",
+  "safepaths.gui.trmt.conversions_tooltip": "TRMT ist aktiv: Diese Regeln legen nur Geschwindigkeitsboni fest und wandeln keine Blöcke um.",
+  "safepaths.inspect.trmt_road": "Von TRMT verwaltet (Weg Stufe %s)",
+  "safepaths.inspect.trmt_narrow": "Von TRMT verwaltet (erodierter Block unter der Wegbreiten-Schwelle)",
+  "safepaths.inspect.trmt_buff_disabled": "Von TRMT verwaltet; TRMT-Weggeschwindigkeitsbonus ist deaktiviert",
+  "safepaths.inspect.trmt_safepaths_road": "Nur Straßengeschwindigkeit (Erstellung und Verfall durch TRMT)",
+  "safepaths.inspect.trmt_disabled": "Von TRMT verwaltet; Safepaths-Erstellung und -Verfall sind deaktiviert",
+  "safepaths.gui.trmt.enableSpeedBoost.tooltip": "Hauptschalter für Geschwindigkeitsboni auf Safepaths-Straßen und erodierten TRMT-Wegen.",
+  "safepaths.gui.trmt.speedMultiplier.tooltip": "Bonus in Prozent für Safepaths-Straßen (20 = +20 %). TRMT-Stufen werden in config/trmt.json eingestellt.",
+  "safepaths.gui.trmt.rule_target_only": "TRMT aktiv: Blöcke werden nicht umgewandelt; der Bonus gilt nur für den Zielblock. Für dauerhafte Straßen denselben Block wählen.",
+  "safepaths.gui.trmt.rule_speed_help": "TRMT aktiv: leer nutzt den globalen Bonus, 0 deaktiviert ihn (auch den TRMT-Bonus). Bereich: 0–500 %.",
+  "safepaths.gui.trmt.creation_banner": "Von TRMT verwaltet — Wegerstellung aus",
+  "safepaths.gui.trmt.decay_banner": "Von TRMT verwaltet — Wegverfall aus",
+  "safepaths.gui.trmt.speed_banner": "TRMT installiert — Tempo vereinheitlicht",
+  "safepaths.gui.trmt.list_banner": "TRMT installiert — nur Tempo, keine Umwandlung"
 }

@@ -34,6 +34,12 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 base {
@@ -84,6 +90,7 @@ dependencies {
     compileOnly "curse.maven:multi-piston-${multipiston_project_id}:${multipiston_file_id}"
     compileOnly "curse.maven:blockui-${blockui_project_id}:${blockui_file_id}"
     compileOnly "curse.maven:domum-ornamentum-${domum_ornamentum_project_id}:${domum_ornamentum_file_id}"
+    compileOnly "maven.modrinth:the-roads-more-travelled:${trmt_version}"
 
     if (!providers.gradleProperty('withoutMineColonies').isPresent()) {
         localRuntime "curse.maven:minecolonies-${minecolonies_project_id}:${minecolonies_file_id}"
@@ -91,6 +98,9 @@ dependencies {
         localRuntime "curse.maven:multi-piston-${multipiston_project_id}:${multipiston_file_id}"
         localRuntime "curse.maven:blockui-${blockui_project_id}:${blockui_file_id}"
         localRuntime "curse.maven:domum-ornamentum-${domum_ornamentum_project_id}:${domum_ornamentum_file_id}"
+    }
+    if (providers.gradleProperty('withTrmt').isPresent()) {
+        localRuntime "maven.modrinth:the-roads-more-travelled:${trmt_version}"
     }
 }
 

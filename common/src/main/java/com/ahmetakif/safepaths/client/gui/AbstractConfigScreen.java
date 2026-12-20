@@ -1,5 +1,6 @@
 package com.ahmetakif.safepaths.client.gui;
 
+import com.ahmetakif.safepaths.PathCreationEvent;
 import com.ahmetakif.safepaths.config.PathConfig;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -36,6 +37,9 @@ abstract class AbstractConfigScreen extends Screen {
     protected AbstractConfigScreen(Screen parentScreen) {
         super(Component.translatable("safepaths.configuration.title"));
         this.parentScreen = parentScreen;
+        if (PathCreationEvent.isTrmtLoaded()) {
+            category = 2;
+        }
         numbers.put("requiredPasses", String.valueOf(PathConfig.REQUIRED_PASSES.get()));
         numbers.put("constructionTime", String.valueOf(PathConfig.CONSTRUCTION_TIME.get()));
         numbers.put("decayTime", String.valueOf(PathConfig.DECAY_TIME.get()));
@@ -66,7 +70,8 @@ abstract class AbstractConfigScreen extends Screen {
         captureInputs();
         boxes.clear();
         left = Math.max(12, (width - 384) / 2);
-        int panelHeight = category == 0 ? MAX_PANEL_HEIGHT : 160;
+        boolean trmt = PathCreationEvent.isTrmtLoaded();
+        int panelHeight = category == 0 ? MAX_PANEL_HEIGHT : trmt ? 172 : 160;
         top = Math.max(4, (height - MAX_PANEL_HEIGHT) / 2);
         bottom = top + panelHeight;
         contentWidth = width - left * 2;
@@ -103,7 +108,7 @@ abstract class AbstractConfigScreen extends Screen {
                 conversions.addAll(updated);
             }, valid("speedMultiplier") ? speedValue() : PathConfig.SPEED_MULTIPLIER.get()));
         }).bounds(left, bottom - 52, contentWidth, 20)
-                .tooltip(Tooltip.create(Component.translatable("config.safepaths.customConversions.tooltip"))).build());
+                .tooltip(Tooltip.create(Component.translatable(trmt ? "safepaths.gui.trmt.conversions_tooltip" : "config.safepaths.customConversions.tooltip"))).build());
         addRenderableWidget(Button.builder(Component.translatable("safepaths.gui.defaults"), button -> {
             captureInputs();
             minecraft.setScreen(new ConfirmScreen(confirmed -> {
@@ -121,26 +126,52 @@ abstract class AbstractConfigScreen extends Screen {
     }
 
     private void restoreDefaults() {
-        numbers.put("requiredPasses", String.valueOf(PathConfig.REQUIRED_PASSES.getDefault()));
-        numbers.put("constructionTime", String.valueOf(PathConfig.CONSTRUCTION_TIME.getDefault()));
-        numbers.put("decayTime", String.valueOf(PathConfig.DECAY_TIME.getDefault()));
+        if (!PathCreationEvent.isTrmtLoaded()) {
+            numbers.put("requiredPasses", String.valueOf(PathConfig.REQUIRED_PASSES.getDefault()));
+            numbers.put("constructionTime", String.valueOf(PathConfig.CONSTRUCTION_TIME.getDefault()));
+            numbers.put("decayTime", String.valueOf(PathConfig.DECAY_TIME.getDefault()));
+            toggles.put("enablePathCreation", PathConfig.ENABLE_PATH_CREATION.getDefault());
+            toggles.put("enablePathDecay", PathConfig.ENABLE_PATH_DECAY.getDefault());
+            toggles.put("sneakPreventsPathCreation", PathConfig.SNEAK_PREVENTS_PATH_CREATION.getDefault());
+            toggles.put("creativePlayersCreatePaths", PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.getDefault());
+        }
         numbers.put("speedMultiplier", BigDecimal.valueOf(PathConfig.SPEED_MULTIPLIER.getDefault()).movePointRight(2).stripTrailingZeros().toPlainString());
-        toggles.put("enablePathCreation", PathConfig.ENABLE_PATH_CREATION.getDefault());
-        toggles.put("enablePathDecay", PathConfig.ENABLE_PATH_DECAY.getDefault());
-        toggles.put("sneakPreventsPathCreation", PathConfig.SNEAK_PREVENTS_PATH_CREATION.getDefault());
-        toggles.put("creativePlayersCreatePaths", PathConfig.CREATIVE_PLAYERS_CREATE_PATHS.getDefault());
         toggles.put("enableSpeedBoost", PathConfig.ENABLE_SPEED_BOOST.getDefault());
         conversions.clear();
         conversions.addAll(PathConfig.DEFAULT_CONVERSIONS);
         boxes.clear();
     }
 
+    private boolean tabDisabled() {
+        return PathCreationEvent.isTrmtLoaded() && category != 2;
+    }
+
+    private int rowY(int row) {
+        boolean trmt = PathCreationEvent.isTrmtLoaded();
+        return top + (trmt ? 67 : 58) + row * (trmt ? 22 : 24);
+    }
+
+    private String tooltipKey(String key) {
+        if (tabDisabled()) {
+            return category == 0 ? "safepaths.gui.trmt.creation_notice" : "safepaths.gui.trmt.decay_notice";
+        }
+        if (PathCreationEvent.isTrmtLoaded() && (key.equals("enableSpeedBoost") || key.equals("speedMultiplier"))) {
+            return "safepaths.gui.trmt." + key + ".tooltip";
+        }
+        return "config.safepaths." + key + ".tooltip";
+    }
+
     private void number(String key, int row) {
         int boxWidth = 64;
-        EditBox box = new EditBox(font, left + contentWidth - 92, top + 58 + row * 24, boxWidth, 20, label(key));
+        EditBox box = new EditBox(font, left + contentWidth - 92, rowY(row), boxWidth, 20, label(key));
         box.setMaxLength(32);
         box.setValue(numbers.get(key));
-        box.setTooltip(Tooltip.create(Component.translatable("config.safepaths." + key + ".tooltip")));
+        box.setTooltip(Tooltip.create(Component.translatable(tooltipKey(key))));
+        if (tabDisabled()) {
+            box.active = false;
+            box.setEditable(false);
+            box.setTextColorUneditable(0x707070);
+        }
         boxes.put(key, box);
         addRenderableWidget(box);
         box.setResponder(value -> {
@@ -154,11 +185,14 @@ abstract class AbstractConfigScreen extends Screen {
     }
 
     private void toggle(String key, int row) {
-        addRenderableWidget(Button.builder(toggleLabel(key), button -> {
+        Button button = addRenderableWidget(Button.builder(toggleLabel(key), clicked -> {
             toggles.put(key, !toggles.get(key));
-            button.setMessage(toggleLabel(key));
-        }).bounds(left + contentWidth - 92, top + 58 + row * 24, 64, 20)
-                .tooltip(Tooltip.create(Component.translatable("config.safepaths." + key + ".tooltip"))).build());
+            clicked.setMessage(toggleLabel(key));
+        }).bounds(left + contentWidth - 92, rowY(row), 64, 20)
+                .tooltip(Tooltip.create(Component.translatable(tooltipKey(key)))).build());
+        if (tabDisabled()) {
+            button.active = false;
+        }
     }
 
     private double value(String key) {
@@ -193,7 +227,9 @@ abstract class AbstractConfigScreen extends Screen {
                 break;
             }
         }
-        boxes.forEach((key, box) -> box.setTextColor(valid(key) ? 0xE0E0E0 : 0xFF7777));
+        boxes.forEach((key, box) -> {
+            if (box.active) box.setTextColor(valid(key) ? 0xE0E0E0 : 0xFF7777);
+        });
         if (done != null) {
             done.active = invalidKey == null;
             done.setTooltip(invalidKey == null ? null : Tooltip.create(Component.translatable("safepaths.gui.settings.invalid", label(invalidKey))));
@@ -226,28 +262,41 @@ abstract class AbstractConfigScreen extends Screen {
     protected final void renderPanel(GuiGraphics graphics) {
         PathWidgets.panel(graphics, left - 10, top, contentWidth + 20, bottom - top);
         graphics.drawString(font, title, width / 2 - font.width(title) / 2, top + 10, 0x303030, false);
+        boolean trmt = PathCreationEvent.isTrmtLoaded();
+        if (trmt) {
+            String bannerKey = switch (category) {
+                case 0 -> "safepaths.gui.trmt.creation_banner";
+                case 1 -> "safepaths.gui.trmt.decay_banner";
+                default -> "safepaths.gui.trmt.speed_banner";
+            };
+            PathWidgets.notice(graphics, left - 3, top + 51, contentWidth + 6, Component.translatable(bannerKey));
+        }
+        boolean muted = tabDisabled();
+        int pad = trmt ? 1 : 2;
         String[] keys = switch (category) {
             case 0 -> new String[]{"enablePathCreation", "requiredPasses", "constructionTime", "sneakPreventsPathCreation", "creativePlayersCreatePaths"};
             case 1 -> new String[]{"enablePathDecay", "decayTime"};
             default -> new String[]{"enableSpeedBoost", "speedMultiplier"};
         };
         for (int row = 0; row < keys.length; row++) {
-            int y = top + 58 + row * 24;
-            graphics.fill(left - 3, y - 2, left + contentWidth + 3, y + 22, row % 2 == 0 ? 0xFFB5B5B5 : 0xFFBCBCBC);
+            int y = rowY(row);
+            int bg = muted ? (row % 2 == 0 ? 0xFFAFAFAF : 0xFFB6B6B6) : (row % 2 == 0 ? 0xFFB5B5B5 : 0xFFBCBCBC);
+            graphics.fill(left - 3, y - pad, left + contentWidth + 3, y + 20 + pad, bg);
             if (toggles.containsKey(keys[row])) {
                 String name = font.plainSubstrByWidth(label(keys[row]).getString(), contentWidth - 104);
-                graphics.drawString(font, name, left + 3, y + 6, 0x303030, false);
+                graphics.drawString(font, name, left + 3, y + 6, muted ? 0x6E6E6E : 0x303030, false);
             }
         }
     }
 
     protected final void renderForeground(GuiGraphics graphics) {
+        boolean muted = tabDisabled();
         boxes.forEach((key, box) -> {
             String name = label(key).getString();
-            graphics.drawString(font, font.plainSubstrByWidth(name, box.getX() - left - 10), left + 3, box.getY() + 6, 0x303030, false);
+            graphics.drawString(font, font.plainSubstrByWidth(name, box.getX() - left - 10), left + 3, box.getY() + 6, muted ? 0x6E6E6E : 0x303030, false);
             Component unit = key.equals("speedMultiplier") ? Component.literal("%")
                     : key.equals("requiredPasses") ? Component.empty() : Component.translatable("safepaths.gui.unit.ticks");
-            graphics.drawString(font, unit, box.getX() + box.getWidth() + 5, box.getY() + 6, 0x555555, false);
+            graphics.drawString(font, unit, box.getX() + box.getWidth() + 5, box.getY() + 6, muted ? 0x7A7A7A : 0x555555, false);
         });
     }
 }

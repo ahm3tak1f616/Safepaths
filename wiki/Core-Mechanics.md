@@ -1,5 +1,7 @@
 # Path creation and decay
 
+> When **The Roads More Travelled (TRMT) 0.6+** is installed, Safepaths disables its own footstep counting, block conversion, and decay maintenance so TRMT manages terrain erosion and recovery. See [Compatibility](Compatibility-and-Integrations#the-roads-more-travelled-trmt).
+
 ## Footsteps
 
 Players and entities in `#safepaths:path_creators` can form paths by walking over eligible ground. A new step is counted when the entity moves onto a different supporting block while on the ground. Standing still, jumping in place, flying, and spectator movement do not add passes.

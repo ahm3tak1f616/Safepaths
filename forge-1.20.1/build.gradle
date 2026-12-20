@@ -56,8 +56,17 @@ minecraft {
 
         gameTestServer {
             workingDirectory project.file(providers.gradleProperty('withoutMineColonies').isPresent()
-                    ? 'run/forgeGameTestServerWithoutMineColonies' : 'run/forgeGameTestServer')
+                    ? (providers.gradleProperty('withTrmt').isPresent()
+                            ? 'run/forgeGameTestServerWithoutMineColoniesWithTrmt'
+                            : 'run/forgeGameTestServerWithoutMineColonies')
+                    : (providers.gradleProperty('withTrmt').isPresent()
+                            ? 'run/forgeGameTestServerWithTrmt'
+                            : 'run/forgeGameTestServer'))
             property 'forge.enabledGameTestNamespaces', mod_id
+            if (providers.gradleProperty('withTrmt').isPresent()) {
+                property 'mixin.env.remapRefMap', 'true'
+                property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            }
         }
 
         data {
@@ -78,6 +87,12 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 dependencies {
@@ -88,6 +103,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:multi-piston-${multipiston_project_id}:${multipiston_file_id}")
     compileOnly fg.deobf("curse.maven:blockui-${blockui_project_id}:${blockui_file_id}")
     compileOnly fg.deobf("curse.maven:domum-ornamentum-${domum_ornamentum_project_id}:${domum_ornamentum_file_id}")
+    compileOnly fg.deobf("maven.modrinth:the-roads-more-travelled:${trmt_version}")
 
     if (!providers.gradleProperty('withoutMineColonies').isPresent()) {
         runtimeOnly fg.deobf("curse.maven:minecolonies-${minecolonies_project_id}:${minecolonies_file_id}")
@@ -95,6 +111,9 @@ dependencies {
         runtimeOnly fg.deobf("curse.maven:multi-piston-${multipiston_project_id}:${multipiston_file_id}")
         runtimeOnly fg.deobf("curse.maven:blockui-${blockui_project_id}:${blockui_file_id}")
         runtimeOnly fg.deobf("curse.maven:domum-ornamentum-${domum_ornamentum_project_id}:${domum_ornamentum_file_id}")
+    }
+    if (providers.gradleProperty('withTrmt').isPresent()) {
+        runtimeOnly fg.deobf("maven.modrinth:the-roads-more-travelled:${trmt_version}")
     }
 }
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.0.0 — 2026-12-20
+
+### Added
+
+- Optional compatibility with **The Roads More Travelled (TRMT)** (`trmt` 0.6+) on both Forge 1.20.1 and NeoForge 1.21.1, with a safe runtime API probe so older/incompatible TRMT builds do not crash.
+- Unified road speed handling when TRMT is installed: TRMT's 3-tier graduated speed bonuses on wide eroded paths are preserved and extended to non-player living entities (mobs, villagers, and MineColonies citizens), while Safepaths road bonuses, `#safepaths:no_speed_boost`, `enableSpeedBoost`, and water/lava/elytra/flight/spectator/passenger/fall safety checks apply across both mods without stacking modifiers.
+- Combined 3×3×3 mixed-road width detection so adjacent Safepaths roads (`dirt_path`, `gravel`, `#safepaths:is_path`, positive-speed custom roads) count toward TRMT's width gate while keeping TRMT tier depth tied to eroded blocks and leaving isolated 1-wide trails unboosted.
+- Optional `#minecolonies:pathblocks` tag adding `#safepaths:is_path`, `trmt:eroded_dirt`, and `trmt:eroded_coarse_dirt` so MineColonies citizens prefer established paths.
+- Non-player `#safepaths:path_creators` erosion bridge in TRMT mode: adult citizens/path creators (outside `#safepaths:path_blocked`) erode and refresh TRMT paths using TRMT's single-block mob rules while respecting MineColonies permissions, `#safepaths:cannot_become_path`, `trmt:lightness`, and avoiding double counting with TRMT's `erosionMobWhitelist` or leashed mobs.
+- TRMT-aware Config GUI banners and tooltips, greyed-out Creation and Decay controls while TRMT is active, default-reset preservation for disabled Creation/Decay values, dimmed unused source sides in the conversions list, and TRMT status/speed output in `/safepaths inspect`, with translations in all nine supported languages.
+- Runtime GameTest suite covering TRMT compatibility (`-PwithTrmt`).
+
+### Changed
+
+- When TRMT is loaded, Safepaths disables its own footstep counting, block conversion, and decay maintenance so TRMT manages all terrain erosion and recovery, while clearing stale records from an existing `safepaths_memory.dat` on break/place/explosion/piston without creating new files.
+
+### Upgrade notes
+
+Existing configuration files and saved path records remain compatible with no new TOML keys. Installing **TRMT 0.6+** automatically enables TRMT compatibility mode; if you later remove TRMT from an existing world, run `/trmt convert-to-vanilla confirm` first so eroded blocks do not turn into air. Back up your world before updating.
+
 ## 2.5.2 — 2026-12-18
 
 ### Fixed

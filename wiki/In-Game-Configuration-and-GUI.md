@@ -12,6 +12,13 @@ Both supported editions use **Mods → Safepaths → Config** to open the same S
 
 Numeric fields and toggles share a compact row layout. Time fields show ticks beside the number; speed fields show `%` beside it. Invalid values are highlighted and prevent saving. Hover a control for its explanation; the disabled Done button identifies an invalid setting, including one on another tab.
 
+### When TRMT is installed
+
+- The Config screen opens directly on the **Speed** tab.
+- **Creation** and **Decay** tabs remain viewable, but their controls are greyed out and non-editable with a top banner and tooltips explaining that TRMT handles path creation and decay. Your saved Creation and Decay values are preserved, including when pressing **Defaults**.
+- The **Speed** tab shows a unified-speed banner and TRMT-aware tooltips on **Road speed bonus** and **Speed bonus**.
+- **Block Conversions...** displays a speed-only banner. In the list, non-self rules dim their source block and arrow because only the target (road) block receives a speed bonus. In the rule editor, help text switches to match self-mapping vs target-only behavior.
+
 ## Edit a conversion
 
 1. Open **Block Conversions...** from any tab.

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#safepaths:is_path",
+    { "id": "trmt:eroded_dirt", "required": false },
+    { "id": "trmt:eroded_coarse_dirt", "required": false }
+  ]
+}

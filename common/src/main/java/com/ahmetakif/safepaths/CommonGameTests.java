@@ -1,5 +1,6 @@
 package com.ahmetakif.safepaths;
 
+import com.ahmetakif.safepaths.compat.TRMTCompatTestSuite;
 import com.ahmetakif.safepaths.config.PathConfig;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
@@ -56,6 +57,41 @@ final class CommonGameTests {
     private CommonGameTests() {}
 
     static Collection<TestFunction> generate(Adapter adapter) {
+        if (PathCreationEvent.isTrmtLoaded()) {
+            return TRMTCompatTestSuite.generate(new TRMTCompatTestSuite.TestHooks() {
+                @Override
+                public void tickEntity(net.minecraft.world.entity.LivingEntity entity) {
+                    PathCreationEvent.tickEntity(entity);
+                }
+
+                @Override
+                public void firePiston(ServerLevel level, BlockPos pos, Direction direction, boolean extend) {
+                    adapter.firePistonEvent(level, pos, direction, extend);
+                }
+
+                @Override
+                public net.minecraft.world.entity.ai.attributes.AttributeModifier speedModifier(
+                        net.minecraft.world.entity.ai.attributes.AttributeInstance attribute) {
+                    return PathPlatform.speedModifier(attribute);
+                }
+
+                @Override
+                public net.minecraft.world.entity.ai.attributes.AttributeModifier trmtModifier(
+                        net.minecraft.world.entity.ai.attributes.AttributeInstance attribute) {
+                    return PathPlatform.trmtSpeedModifier(attribute);
+                }
+
+                @Override
+                public double amount(net.minecraft.world.entity.ai.attributes.AttributeModifier modifier) {
+                    return PathPlatform.amount(modifier);
+                }
+
+                @Override
+                public void addTrmtModifier(net.minecraft.world.entity.ai.attributes.AttributeInstance attribute, double multiplier) {
+                    PathPlatform.addTrmtSpeedModifier(attribute, multiplier);
+                }
+            });
+        }
         List<TestFunction> tests = new ArrayList<>();
         add(tests, "grassispathable", CommonGameTests::grassIsPathable);
         add(tests, "dirtpathispathblock", CommonGameTests::dirtPathIsPathBlock);

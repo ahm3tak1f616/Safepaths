@@ -4,7 +4,7 @@ Recognized roads give living entities a movement speed bonus. The global TOML `s
 
 Setting `speedMultiplier = 0` alone only removes the inherited global bonus; positive per-rule overrides still apply. Use the master switch to turn every bonus off. A value of `0.2` adds 20% (a 1.2× factor from Safepaths), rather than setting the total factor to 0.2×.
 
-Dirt paths, blocks in `#safepaths:is_path`, valid conversion targets, and permanent speed roads are recognized as roads. Entities in `#safepaths:no_speed_boost` never receive road speed bonuses.
+Dirt paths, blocks in `#safepaths:is_path`, valid conversion targets, and permanent speed roads are recognized as roads. Entities in `#safepaths:no_speed_boost` never receive road speed bonuses. When **TRMT 0.6+** is installed, road speeds stay unified without stacking and adjacent Safepaths roads count toward TRMT's 3×3×3 width gate; see [Compatibility](Compatibility-and-Integrations#the-roads-more-travelled-trmt).
 
 ## Speed per conversion
 

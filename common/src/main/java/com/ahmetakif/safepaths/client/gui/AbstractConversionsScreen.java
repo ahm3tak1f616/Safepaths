@@ -1,6 +1,7 @@
 package com.ahmetakif.safepaths.client.gui;
 
 import com.ahmetakif.safepaths.PathConversionRule;
+import com.ahmetakif.safepaths.PathCreationEvent;
 import com.ahmetakif.safepaths.config.PathConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -140,8 +141,14 @@ abstract class AbstractConversionsScreen extends Screen {
         init(minecraft, width, height);
     }
 
+    private int listPageSize() {
+        return Math.max(1, (panelHeight - (PathCreationEvent.isTrmtLoaded() ? 118 : 108)) / 34);
+    }
+
     private void initList() {
-        pageSize = Math.max(1, (panelHeight - 108) / 34);
+        boolean trmt = PathCreationEvent.isTrmtLoaded();
+        int listTop = top + (trmt ? 42 : 32);
+        pageSize = listPageSize();
         page = Math.min(listPage, Math.max(0, (conversions.size() - 1) / pageSize));
         listPage = page;
         for (int row = 0; row < pageSize && page * pageSize + row < conversions.size(); row++) {
@@ -153,12 +160,14 @@ abstract class AbstractConversionsScreen extends Screen {
                 String issue = rule.problem();
                 if (issue != null) tooltip = tooltip.copy().append("\n").append(Component.translatable(issue));
             }
+            boolean sourceMuted = trmt && rule != null && !rule.source().equals(rule.target());
+            if (sourceMuted) tooltip = tooltip.copy().append("\n").append(text("trmt.rule_target_only"));
             String speed = rule == null ? raw : rule.speed() == null ? text("rule.global_short").getString() : text("rule.bonus", percent(rule.speed())).getString();
             boolean warning = rule == null || rule.problem() != null;
-            PathWidgets.RuleButton rowButton = new PathWidgets.RuleButton(left, top + 32 + row * 34, contentWidth,
+            PathWidgets.RuleButton rowButton = new PathWidgets.RuleButton(left, listTop + row * 34, contentWidth,
                     rule == null ? ItemStack.EMPTY : stack(rule.source()), rule == null ? ItemStack.EMPTY : stack(rule.target()),
                     rule == null ? raw : blockName(rule.source()), rule == null ? "?" : blockName(rule.target()),
-                    speed, warning, button -> edit(index));
+                    speed, warning, sourceMuted, button -> edit(index));
             rowButton.setTooltip(Tooltip.create(tooltip));
             addRenderableWidget(rowButton);
         }
@@ -231,7 +240,7 @@ abstract class AbstractConversionsScreen extends Screen {
             if (editingIndex >= 0) conversions.set(editingIndex, rule.serialize());
             else {
                 conversions.add(rule.serialize());
-                listPage = (conversions.size() - 1) / Math.max(1, (panelHeight - 108) / 34);
+                listPage = (conversions.size() - 1) / listPageSize();
             }
             show(View.LIST);
         }).bounds(left + third + 6, bottom - 26, third, 20).build());
@@ -427,6 +436,9 @@ abstract class AbstractConversionsScreen extends Screen {
         PathWidgets.panel(graphics, left - 10, top, contentWidth + 20, panelHeight);
         Component heading = view == View.PALETTE ? text(selectingSource ? "rule.source" : "rule.target") : view == View.EDIT ? text("rule.edit") : title;
         graphics.drawString(font, heading, width / 2 - font.width(heading) / 2, top + 10, 0x303030, false);
+        if (view == View.LIST && PathCreationEvent.isTrmtLoaded()) {
+            PathWidgets.notice(graphics, left, top + 25, contentWidth, text("trmt.list_banner"));
+        }
     }
 
     protected final void renderForeground(GuiGraphics graphics) {
@@ -439,7 +451,17 @@ abstract class AbstractConversionsScreen extends Screen {
                 String inherited = text("rule.inherit", percent(globalSpeed)).getString();
                 graphics.drawString(font, font.plainSubstrByWidth(inherited, contentWidth - 100), left + 100, top + 120, 0x555555, false);
             }
-            Component detail = problem == null ? text("rule.speed_help") : Component.translatable(problem);
+            Component detail;
+            if (problem != null) {
+                detail = Component.translatable(problem);
+            } else if (PathCreationEvent.isTrmtLoaded()) {
+                String src = sourceBox.getValue().trim();
+                String dst = targetBox.getValue().trim();
+                boolean sameBlock = !src.isEmpty() && src.equals(dst);
+                detail = text(sameBlock ? "trmt.rule_speed_help" : "trmt.rule_target_only");
+            } else {
+                detail = text("rule.speed_help");
+            }
             int availableLines = Math.max(0, (panelHeight - 178) / font.lineHeight);
             var lines = font.split(detail, contentWidth);
             for (int index = 0; index < Math.min(lines.size(), availableLines); index++) {
@@ -459,7 +481,7 @@ abstract class AbstractConversionsScreen extends Screen {
             graphics.drawString(font, pageLabel, width / 2 - font.width(pageLabel) / 2, y, 0x404040, false);
         }
         if (view == View.LIST && conversions.isEmpty()) {
-            graphics.drawString(font, text("rule.empty"), left, top + 36, 0x555555, false);
+            graphics.drawString(font, text("rule.empty"), left, top + (PathCreationEvent.isTrmtLoaded() ? 46 : 36), 0x555555, false);
         }
         if (view == View.PALETTE && filteredBlocks.isEmpty()) {
             graphics.drawString(font, text("palette.empty"), left, top + 66, 0x555555, false);
